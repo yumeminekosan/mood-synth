@@ -26,7 +26,14 @@
 .call-sitter[hidden]{display:none}.call-sitter:focus-visible{outline:3px solid white;outline-offset:3px}
 .deck-card.marked-discomfort{outline:2px solid #edb08d;outline-offset:-2px}.help-turn{border-top:1px solid #535c72;padding-top:.75rem;margin-top:.9rem}#quickHelpStatus:empty{display:none}
 @media(max-width:580px){main{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}.quick-actions{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#101218;border-top:1px solid #535c72;padding:.5rem .75rem calc(.5rem + env(safe-area-inset-bottom,0px));justify-content:center}.quick-actions>*{flex:1;max-width:220px;justify-content:center}}
-</style><main><header><div class="eyebrow">LOCAL LAB / 0.29 · 稀有度與特殊閃卡</div><h1>情緒合成器</h1><p class="sub">把感受調成一種顏色。把同時發生的事留在時間線上。</p><p id="storage" class="sub" role="status"></p><div class="row quick-actions" aria-label="快速求助"><button id="quickHelp" type="button">我感到不適</button><a id="quickSitter" class="call-sitter" hidden>呼叫 sitter</a></div><p id="quickHelpStatus" role="status"></p><button id="undoQuickHelp" type="button" hidden>撤回剛才的標記</button></header>
+.deck-result .tarot-art{display:grid;place-items:center;position:relative;outline-offset:-4px;outline:1px solid #ffe3b599}
+.deck-result .tarot-art:not(.revealed){outline:none}
+#tarotGlyph{display:none;font-size:clamp(1.4rem,5vw,2.7rem);line-height:1;color:#fff6e7;text-shadow:0 1px 4px #101218;background:#251c38af;border-radius:50%;width:1.33em;height:1.33em;place-items:center}
+.tarot-art.revealed #tarotGlyph{display:grid}
+#tarotCombination:not(:empty),#realMixRgb:not(:empty){display:block}
+.tarot-reading{border:1px solid #957ebb;border-radius:12px;padding:.8rem;background:#211a2d;color:#f6edfc}
+.tarot-reading h4{margin:0;font-size:1.12rem}.tarot-reading dt{color:#f3d9ff;font-weight:700}.tarot-reading dd{margin:0 0 .7rem}
+</style><main><header><div class="eyebrow">LOCAL LAB / 0.30 · 融合塔羅</div><h1>情緒合成器</h1><p class="sub">把感受調成一種顏色。把同時發生的事留在時間線上。</p><p id="storage" class="sub" role="status"></p><div class="row quick-actions" aria-label="快速求助"><button id="quickHelp" type="button">我感到不適</button><a id="quickSitter" class="call-sitter" hidden>呼叫 sitter</a></div><p id="quickHelpStatus" role="status"></p><button id="undoQuickHelp" type="button" hidden>撤回剛才的標記</button></header>
 <div><section aria-labelledby="mix"><h2 id="mix">01 / 我的情緒光譜</h2><label>情緒卡名稱<select id="emotionCardName"><option value="">由三軸自動命名</option><option>悲傷</option><option>平靜</option><option>憤怒</option><option>害怕</option><option>喜悅</option><option>麻木</option><option>矛盾</option></select></label><div id="axes"></div><p class="sub">焦慮、控制感、喚醒度分別畫成 R、G、B。這是自評的配色，不是 HiTOP 臨床分數。</p><div id="color" class="swatch" aria-hidden="true"></div><p id="reading"></p><p id="match" aria-live="polite"></p><p id="spectrumRarity" class="deck-stars"></p><p class="sub">最近模板由三軸等權距離得出，不是診斷。色軸不能判定個人的 CNS 環路、受體訊號或神經連接變化。</p><div class="row"></div><label>我想用自己的話記下此刻（可留空）<textarea id="inMyWords" maxlength="1000"></textarea></label><div class="row"><button id="saveMood">記錄此刻</button><span class="tag">48 個可重現模板</span></div><label>想查哪條情緒軸？<select id="researchAxisPicker"><option value="">先不選</option><option value="recent">跟隨最近調節的軸</option><option value="anxiety">焦慮</option><option value="arousal">喚醒度</option><option value="control">控制感</option></select></label>
 <p id="cardOneStudy" class="sub" hidden></p><a id="cardOneResearchLink" target="_blank" rel="noopener noreferrer" hidden>看這條軸的 fMRI 研究</a><details id="cnsResearch" class="mechanism-tile"><summary id="cnsResearchTitle">研究依據（需要時展開）</summary>
 <p class="sub">三軸連到相關實驗任務。滑桿只改你的自評，不估算你的 BOLD、受體或連接量。</p>
@@ -72,17 +79,21 @@
  <div class="puzzle-deck">
   <article class="deck-card deck-base"><div class="deck-eyebrow">01 / 玩家主題卡</div><div class="deck-stars" id="deckMoodStars"></div><small class="deck-tier" id="deckMoodTier"></small><div id="realMixBody" class="swatch" aria-hidden="true"></div><h4 id="bodyColorName">身體感受（未選）</h4></article>
   <article class="deck-card deck-drug"><div class="deck-eyebrow">02 / 怪物卡</div><div id="deckBoss" class="deck-boss" hidden><strong>⚠ 六星危險 Boss</strong><small id="deckBossText"></small><a id="deckBossSource" target="_blank" rel="noopener noreferrer">原始警示</a></div><div class="deck-stars" id="deckDrugStars" hidden></div><small class="deck-tier" id="deckDrugTier" hidden></small><div id="realMixInk" class="swatch" aria-hidden="true"></div><h4 id="mixInkName">尚未選擇藥物卡</h4><p class="deck-warning" id="deckDrugWarning" hidden></p></article>
-  <article class="deck-card deck-result"><div class="deck-eyebrow">03 / 玩家融合卡</div><span id="deckFoilName" class="foil-badge" hidden></span><div class="deck-stars" id="deckFusionStars" hidden></div><small class="deck-tier" id="deckFusionTier" hidden></small><div id="realMixThird" class="swatch" aria-hidden="true"></div><h4 id="deckFusionTitle">尚未融合</h4><small id="realMixRgb"></small></article>
+  <article class="deck-card deck-result"><div class="deck-eyebrow">03 / 最終塔羅</div><span id="deckFoilName" class="foil-badge" hidden></span><div class="deck-stars" id="deckFusionStars" hidden></div><small class="deck-tier" id="deckFusionTier" hidden></small><div id="realMixThird" class="swatch tarot-art" aria-hidden="true"><span id="tarotGlyph"></span></div><h4 id="deckFusionTitle">尚未融合</h4><small id="tarotCombination"></small><small id="realMixRgb"></small></article>
  </div>
  <div id="realFusionResult" class="mechanism-tile" hidden>
-  <p id="realFusionName" role="status"></p>
+  <div id="tarotReading" class="tarot-reading" hidden>
+ <h4 id="tarotReadingTitle"></h4>
+ <p class="sub">象徵式推演，讀的是你的自評，不是預測服藥反應。藥卡參與牌面配色，不決定下一幕。</p>
+ <dl><dt>牌意</dt><dd id="tarotMeaning"></dd><dt>下一幕</dt><dd id="tarotScene"></dd><dt>留給自己的問題</dt><dd id="tarotQuestion"></dd></dl>
+ </div><p id="realFusionName" class="sub" role="status"></p>
   <p id="cardThreeTrace" class="sub" hidden></p><div class="row"><a id="cardThreeAxisLink" href="#cnsResearch" hidden>看這條軸的研究依據</a><a id="cardThreeSpecialLink" href="#specialCnsCard" hidden>看特殊卡</a></div>
   <details><summary>看三條色軸怎樣變化</summary>
    <p id="realFusionAxes"></p><p class="sub">由底色到第三色的 OKLab 座標。色名由 48 張色樣比對得出，不是情緒量表。</p>
   </details>
  </div>
  <div id="preUseCard" class="mechanism-tile" hidden aria-labelledby="preUseHeading">
-  <h4 id="preUseHeading">這張藥卡帶來的資料</h4>
+  <h4 id="preUseHeading">藥物資料與警示（不參與解牌）</h4>
   <p id="preUseName" class="sub"></p>
   <p class="sub">先選你在意的面向。下方只重排這款藥的來源詞條，不按色深推算。沒列到不表示沒有。</p>
   <div id="preUseControls" class="row" role="group" aria-label="先看哪類資料">
@@ -877,7 +888,7 @@ function renderResearchBridge(rec){
  const two=$('cardTwoStudy');two.hidden=!rec;two.textContent=rec?(target?'此藥卡有原始靶點研究。':'尚未收錄這張卡的原始靶點研究。'):'';
  bridgeLink('cardTwoResearchLink',target?.source);
  const three=$('cardThreeTrace');three.hidden=!route||!rec;
- three.textContent=route&&rec?'研究題目：'+route.name+' ＋ '+rec.ingredient+'。第三色仍是色彩融合。':'';
+ three.textContent=route&&rec?'研究題目：'+route.name+' ＋ '+rec.ingredient+'。這些研究不參與塔羅解牌。':'';
  $('cardThreeAxisLink').hidden=!route;
  $('cardThreeSpecialLink').hidden=!special;
  $('cardFourTrace').hidden=!special||!route;
@@ -954,6 +965,40 @@ function showDeckRarity(starId,tierId,stars,caption,show=true){
  tag.textContent=show?caption:'';
  el.closest('.deck-card').dataset.tier=String(stars||0);
 }
+const tarotDeck=Object.freeze({
+ moon:['XVIII','☾','月亮','眼前有霧，未必每一道影子都需要立刻解釋。','下一幕也許不是找到答案，而是先辨認哪一句是你知道的，哪一句是你擔心的。','現在有哪一件事，不必今晚就弄清楚？'],
+ hermit:['IX','◇','隱士','把燈照在腳邊，不必一次照亮整條路。','這一幕可以把世界縮到一件小事：一個地方、一句話、一個你看得見的輪廓。','此刻你想獨處，還是只想少一點聲音？'],
+ strength:['VIII','✸','力量','力道還在；溫柔也能和它待在同一張牌裡。','下一幕可以是保留那股力氣，先決定要不要回應，而不是跟著最快的念頭走。','哪一件事值得你保留這份力氣？'],
+ temperance:['XIV','⌘','節制','兩杯水彼此交換；不必把其中一杯倒空。','下一幕可以讓兩個感受同時在場，不急著決定哪個才算真的。','如果兩個感受都是真的，你會怎麼替它們命名？'],
+ star:['XVII','✧','星星','光不必很亮，能辨認方向就夠。','下一幕可以為一個微小、具體的期待留一點地方。','有哪一個小小的期待，你願意先不否定？'],
+ chariot:['VII','◆','戰車','動能和方向是兩件事：很想往前，不必立刻選路。','下一幕可以只選一個目標，其他路口暫時不做決定。','如果只走一步，你希望那一步往哪裡？'],
+ justice:['XI','✦','正義','把事情和你對事情的感覺分開，不等於否定感覺。','下一幕可以各留一行：發生了什麼、它對你意味著什麼。','哪一部分是眼前的事實，哪一部分是你給它的名字？'],
+ hanged:['XII','⋈','倒吊人','畫面暫停了；暫停本身也是一種位置。','下一幕可以只換一個觀看角度，不必逼自己馬上動起來。','同樣的處境，如果是朋友告訴你，你會先聽見什麼？']
+});
+function chooseTarot([a,r,c],named){
+ if(named==='矛盾')return tarotDeck.temperance;
+ if(named==='悲傷'||named==='麻木')return r>58?tarotDeck.hanged:tarotDeck.hermit;
+ if(named==='喜悅')return r>=65?tarotDeck.chariot:tarotDeck.star;
+ if(named==='憤怒')return c>=45?tarotDeck.strength:tarotDeck.chariot;
+ if(named==='害怕'||a>=75&&c<60)return tarotDeck.moon;
+ if(named==='平靜')return tarotDeck.star;
+ if(r<=28&&c<45)return tarotDeck.hermit;
+ if(r>=72)return c>=60?tarotDeck.strength:tarotDeck.chariot;
+ if(c>=70)return tarotDeck.justice;
+ if(a>=58)return tarotDeck.hanged;
+ return tarotDeck.temperance;
+}
+function renderTarot(active,v,named,baseName,rec){
+ const reading=$('tarotReading'), art=$('realMixThird');
+ reading.hidden=!active;art.classList.toggle('revealed',active);
+ const card=active?chooseTarot(v,named):null;
+ const [number,glyph,name,meaning,scene,question]=card??['','','','','',''];
+ $('tarotGlyph').textContent=glyph;
+ $('tarotCombination').textContent=active?baseName+' ＋ '+rec.name:'';
+ $('tarotReadingTitle').textContent=active?number+' · '+name:'';
+ $('tarotMeaning').textContent=meaning;$('tarotScene').textContent=scene;$('tarotQuestion').textContent=question;
+ return active?number+' · '+name:'';
+}
 function renderRealVisual(){
  const rec=byKey.get($('drugRef').value);
  renderPreUse(rec);
@@ -1011,7 +1056,8 @@ function renderRealVisual(){
  $('deckFoilName').hidden=!fusionActive||!deck.foil;
  $('deckFoilName').textContent=deck.foil?'✦ '+deck.foil:'';
  $('deckFoilName').closest('.deck-card').classList.toggle('foil',fusionActive&&!!deck.foil);
- $('deckFusionTitle').textContent=rec&&weight>0?baseName+' · '+fused.name:(rec?'深度或拍數為零':'尚未融合');
+ const majorArcana=renderTarot(fusionActive,state.v,explicitEmotion,baseName,rec);
+ $('deckFusionTitle').textContent=majorArcana||(rec?'調整色深後翻牌':'尚未翻牌');
  $('mixInkName').textContent=rec?'藥卡 · '+rec.name:'尚未選擇藥物卡';
  $('realMixBody').style.background=rgb(base);
  $('realMixInk').style.background=rec?rgb(ink):'transparent';

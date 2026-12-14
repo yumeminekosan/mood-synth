@@ -1,5 +1,5 @@
 <!doctype html><meta charset="utf-8"><title>情緒合成器 · 5 組試機</title>
-<h1>情緒合成器 v0.29 · 5 組情境試機</h1>
+<h1>情緒合成器 v0.30 · 5 組情境試機</h1>
 <p>每輪五個虛構情境，共五個。無真實對象、無真實藥量、不撥電話、不發訊息。</p>
 <p id="status">開始</p><pre id="summary"></pre><button id="download" disabled>下載可重播報告 JSON</button><iframe id="app" style="width:390px;height:560px" title="受測情緒合成器"></iframe>
 <script>
@@ -226,12 +226,12 @@ async function one(round, source, persona, i){
  expect(select.options.length>len0+50,'可以展開更多條目而非固定只給前 60 條');
  set('#drugSearch','zaleplon');select.value='zaleplon';select.dispatchEvent(new w.Event('change'));
  set('#realMixDepth',2);set('#sceneBeat',6);
- expect(!q('#deckDrugTier').hidden&&!q('#deckFusionStars').hidden&&q('#deckFusionTitle').textContent.startsWith('刺麻 · '),'藥卡目錄版別、融合星級和底色命名');
+ expect(!q('#deckDrugTier').hidden&&!q('#deckFusionStars').hidden&&q('#tarotCombination').textContent.startsWith('刺麻 ＋ '),'藥卡目錄版別、融合星級和底色命名');
  q('#moodMode').click();axisPicker.value='recent';axisPicker.dispatchEvent(new w.Event('change'));
  set('#axes label:nth-child(3) input',58);
  expect(q('#cardOneStudy').textContent.includes('認知重評')&&q('#color').style.background===q('#realMixBody').style.background,'首頁研究可跟最近調整軸，兩處情緒 RGB 一致');
  const ec=q('#emotionCardName');ec.value='悲傷';ec.dispatchEvent(new w.Event('change'));
- expect(q('#deckFusionTitle').textContent.startsWith('悲傷 · ')&&q('#mixInkName').textContent.includes('ZALEPLON'),'悲傷配扎勒普隆的卡面保留原本情緒名，不推算鎮靜');
+ expect(q('#tarotCombination').textContent.startsWith('悲傷 ＋ ')&&q('#mixInkName').textContent.includes('ZALEPLON'),'悲傷配扎勒普隆的卡面保留原本情緒名，不推算鎮靜');
  q('#spectrumHiTOP').click();expect(!q('#hitopControls').hidden&&q('#mix').closest('section').contains(q('#hitopControls')),'HiTOP RGB 控制在第一張光譜');
  q('#openKnowledge').click();
  expect(q('#knowledgeCoverage').textContent.includes('1578')&&q('#knowledgeCoverage').textContent.includes('1552')&&q('#knowledgeCoverage').textContent.includes('69 有'),'覆蓋率分列藥名、索引、審閱');
@@ -296,6 +296,18 @@ async function one(round, source, persona, i){
  expect(q('#deckBoss').hidden&&!q('#deckBossSource').hasAttribute('href')&&!q('#deckDrugTier').hidden,'換藥會清掉上一張嚴重警示，目錄等級獨立顯示');
  set('#realMixDepth',0);
  expect(q('#deckFoilName').hidden&&q('#deckFusionStars').hidden&&!q('.deck-result').classList.contains('foil'),'未融合時不顯示閃卡或星級');
+ q('#moodMode').click();q('#emotionCardName').value='害怕';q('#emotionCardName').dispatchEvent(new w.Event('change'));
+ set('#realMixDepth',2);
+ expect(!q('#tarotReading').hidden&&q('#deckFusionTitle').textContent==='XVIII · 月亮'&&q('#tarotScene').textContent.length>10,'最終卡揭示月亮、牌意及下一幕');
+ const scene30=q('#tarotScene').textContent;
+ const c30=q('#realMixRgb').textContent;
+ set('#drugSearch','midazolam');select.value='midazolam';select.dispatchEvent(new w.Event('change'));
+ expect(q('#tarotScene').textContent===scene30&&q('#realMixRgb').textContent!==c30&&q('#tarotCombination').textContent.includes('咪達唑侖'),'換成真藥變牌面色與牌組，不變解牌');
+ expect(!q('#deckBoss').hidden&&q('#preUseHeading').textContent.includes('不參與解牌'),'六星警示與真實資料保持獨立');
+ q('#emotionCardName').value='悲傷';q('#emotionCardName').dispatchEvent(new w.Event('change'));
+ expect(q('#deckFusionTitle').textContent.includes('隱士')&&q('#tarotScene').textContent!==scene30,'換情緒會換牌及解讀');
+ set('#realMixDepth',0);
+ expect(q('#tarotReading').hidden&&!q('#deckBoss').hidden&&q('#tarotScene').textContent==='','撤回融合關閉牌意，不隱藏藥物警示');
  localStorage.removeItem(caseKey);
  return {persona:persona.name,axis:values,originalMood,combination,ack,checks};
 }
@@ -317,6 +329,6 @@ async function run(){
  Q('#status').textContent='完成 · '+count+'/5 組通過界面檢查。這不是臨床驗證，也不代表真實使用者感受。';
  Q('#download').disabled=false;localStorage.removeItem(keyName);
 }
-Q('#download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({seed:20261214,results},null,2)],{type:'application/json'}));a.download='mood-v0.29-5-cases.json';a.click()};
+Q('#download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({seed:20261214,results},null,2)],{type:'application/json'}));a.download='mood-v0.30-5-cases.json';a.click()};
 run().catch(e=>Q('#status').textContent=String(e));
 </script>
