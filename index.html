@@ -4,7 +4,18 @@
 .deck-legend{margin:1rem 0 .55rem}
 .puzzle-deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .deck-card{position:relative;overflow:hidden;border:1px solid #66799c;min-width:0;border-radius:13px;background:#1a2332;padding:9px}
-.deck-drug{background:#292035;border-color:#927ab2}.deck-result{background:#302637;border-color:#be9759}
+.deck-drug{background:#292035;border-color:#927ab2}
+.deck-card[data-tier="1"] .deck-stars{color:#cbd3e2}
+.deck-card[data-tier="3"] .deck-stars{color:#c6b3ff}
+.deck-card[data-tier="4"] .deck-stars,.deck-card[data-tier="5"] .deck-stars{color:#ffd88b}
+.deck-card.foil{background:linear-gradient(137deg,#25324a,#38264e 48%,#153d41);border-color:#e4b9f2}
+.deck-card.foil .swatch{border:2px solid #e4b9f2}
+.foil-badge{display:block;color:#f9d7ff;font-size:.73rem;line-height:1.3}
+.foil-badge[hidden],.deck-tier[hidden]{display:none}
+.deck-tier{display:block;color:#ded9ea;margin-bottom:.22rem!important}
+.deck-card.has-boss{border-color:#d78a82}.deck-boss{margin-top:.45rem;padding:4px;border:1px solid #d78a82;border-radius:5px;background:#3c2527;color:#ffe4e1;font-size:.75rem;overflow-wrap:anywhere}.deck-boss small{display:block}.deck-boss a{color:#ffdbd3}.deck-boss[hidden]{display:none}
+.deck-warning{color:#ffe1c9;border-left:2px solid #e3a783;margin:.45rem 0 0;padding-left:4px;font-size:.72rem;line-height:1.3}
+.deck-result{background:#302637;border-color:#be9759}
 .deck-eyebrow{font-size:.76rem;color:#e0d6ee}.deck-stars{color:#efcd8b;letter-spacing:.05em;font-size:.9rem;min-height:1.4em}
 .deck-card .swatch{display:block;height:clamp(46px,10vw,102px);margin:.35rem 0 .45rem;border-radius:8px}
 .deck-card h4,.deck-card small{overflow-wrap:anywhere;margin:0;font-size:.88rem;line-height:1.3}
@@ -15,8 +26,8 @@
 .call-sitter[hidden]{display:none}.call-sitter:focus-visible{outline:3px solid white;outline-offset:3px}
 .deck-card.marked-discomfort{outline:2px solid #edb08d;outline-offset:-2px}.help-turn{border-top:1px solid #535c72;padding-top:.75rem;margin-top:.9rem}#quickHelpStatus:empty{display:none}
 @media(max-width:580px){main{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}.quick-actions{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#101218;border-top:1px solid #535c72;padding:.5rem .75rem calc(.5rem + env(safe-area-inset-bottom,0px));justify-content:center}.quick-actions>*{flex:1;max-width:220px;justify-content:center}}
-</style><main><header><div class="eyebrow">LOCAL LAB / 0.28 · 一鍵呼叫 sitter</div><h1>情緒合成器</h1><p class="sub">把感受調成一種顏色。把同時發生的事留在時間線上。</p><p id="storage" class="sub" role="status"></p><div class="row quick-actions" aria-label="快速求助"><button id="quickHelp" type="button">我感到不適</button><a id="quickSitter" class="call-sitter" hidden>呼叫 sitter</a></div><p id="quickHelpStatus" role="status"></p><button id="undoQuickHelp" type="button" hidden>撤回剛才的標記</button></header>
-<div><section aria-labelledby="mix"><h2 id="mix">01 / 我的情緒光譜</h2><label>情緒卡名稱<select id="emotionCardName"><option value="">由三軸自動命名</option><option>悲傷</option><option>平靜</option><option>憤怒</option><option>害怕</option><option>喜悅</option><option>麻木</option><option>矛盾</option></select></label><div id="axes"></div><p class="sub">焦慮、控制感、喚醒度分別畫成 R、G、B。這是自評的配色，不是 HiTOP 臨床分數。</p><div id="color" class="swatch" aria-hidden="true"></div><p id="reading"></p><p id="match" aria-live="polite"></p><p class="sub">最近模板由三軸等權距離得出，不是診斷。色軸不能判定個人的 CNS 環路、受體訊號或神經連接變化。</p><div class="row"></div><label>我想用自己的話記下此刻（可留空）<textarea id="inMyWords" maxlength="1000"></textarea></label><div class="row"><button id="saveMood">記錄此刻</button><span class="tag">48 個可重現模板</span></div><label>想查哪條情緒軸？<select id="researchAxisPicker"><option value="">先不選</option><option value="recent">跟隨最近調節的軸</option><option value="anxiety">焦慮</option><option value="arousal">喚醒度</option><option value="control">控制感</option></select></label>
+</style><main><header><div class="eyebrow">LOCAL LAB / 0.29 · 稀有度與特殊閃卡</div><h1>情緒合成器</h1><p class="sub">把感受調成一種顏色。把同時發生的事留在時間線上。</p><p id="storage" class="sub" role="status"></p><div class="row quick-actions" aria-label="快速求助"><button id="quickHelp" type="button">我感到不適</button><a id="quickSitter" class="call-sitter" hidden>呼叫 sitter</a></div><p id="quickHelpStatus" role="status"></p><button id="undoQuickHelp" type="button" hidden>撤回剛才的標記</button></header>
+<div><section aria-labelledby="mix"><h2 id="mix">01 / 我的情緒光譜</h2><label>情緒卡名稱<select id="emotionCardName"><option value="">由三軸自動命名</option><option>悲傷</option><option>平靜</option><option>憤怒</option><option>害怕</option><option>喜悅</option><option>麻木</option><option>矛盾</option></select></label><div id="axes"></div><p class="sub">焦慮、控制感、喚醒度分別畫成 R、G、B。這是自評的配色，不是 HiTOP 臨床分數。</p><div id="color" class="swatch" aria-hidden="true"></div><p id="reading"></p><p id="match" aria-live="polite"></p><p id="spectrumRarity" class="deck-stars"></p><p class="sub">最近模板由三軸等權距離得出，不是診斷。色軸不能判定個人的 CNS 環路、受體訊號或神經連接變化。</p><div class="row"></div><label>我想用自己的話記下此刻（可留空）<textarea id="inMyWords" maxlength="1000"></textarea></label><div class="row"><button id="saveMood">記錄此刻</button><span class="tag">48 個可重現模板</span></div><label>想查哪條情緒軸？<select id="researchAxisPicker"><option value="">先不選</option><option value="recent">跟隨最近調節的軸</option><option value="anxiety">焦慮</option><option value="arousal">喚醒度</option><option value="control">控制感</option></select></label>
 <p id="cardOneStudy" class="sub" hidden></p><a id="cardOneResearchLink" target="_blank" rel="noopener noreferrer" hidden>看這條軸的 fMRI 研究</a><details id="cnsResearch" class="mechanism-tile"><summary id="cnsResearchTitle">研究依據（需要時展開）</summary>
 <p class="sub">三軸連到相關實驗任務。滑桿只改你的自評，不估算你的 BOLD、受體或連接量。</p>
 <div class="grid">
@@ -57,11 +68,11 @@
  <label><span><span id="mixDepthLabel">融合深度</span> <output id="realMixWeight">0／4 格</output></span><input id="realMixDepth" type="range" min="0" max="4" value="0" aria-describedby="realMixLimit"></label>
  <label id="sceneBeatRow">場景進度 <output id="sceneBeatValue">6 拍</output><input id="sceneBeat" type="range" min="0" max="8" value="6" aria-describedby="realMixLimit"></label>
  </div>
- <p class="sub deck-legend">卡面造型星：感受 2 星、藥卡 3 星、完成融合 4 星。不代表藥效或風險；研究頻率五星只在特殊卡顯示。</p>
+ <p class="sub deck-legend">情緒星按圖鑑模板；融合星按自評的強度與情緒張力。怪物卡的收藏星只看本目錄的商品名數量，不代表臨床少見、藥效或安全。六星危險 Boss 是原始標籤警示，不是收藏等級。研究頻率另列。</p>
  <div class="puzzle-deck">
-  <article class="deck-card deck-base"><div class="deck-eyebrow">01 / 感受</div><div class="deck-stars" aria-label="造型兩星">★★</div><div id="realMixBody" class="swatch" aria-hidden="true"></div><h4 id="bodyColorName">身體感受（未選）</h4></article>
-  <article class="deck-card deck-drug"><div class="deck-eyebrow">02 / 藥卡</div><div class="deck-stars" id="deckDrugStars" aria-label="造型三星" hidden>★★★</div><div id="realMixInk" class="swatch" aria-hidden="true"></div><h4 id="mixInkName">尚未選擇藥物卡</h4></article>
-  <article class="deck-card deck-result"><div class="deck-eyebrow">03 / 融合</div><div class="deck-stars" id="deckFusionStars" aria-label="造型四星" hidden>★★★★</div><div id="realMixThird" class="swatch" aria-hidden="true"></div><h4 id="deckFusionTitle">尚未融合</h4><small id="realMixRgb"></small></article>
+  <article class="deck-card deck-base"><div class="deck-eyebrow">01 / 玩家主題卡</div><div class="deck-stars" id="deckMoodStars"></div><small class="deck-tier" id="deckMoodTier"></small><div id="realMixBody" class="swatch" aria-hidden="true"></div><h4 id="bodyColorName">身體感受（未選）</h4></article>
+  <article class="deck-card deck-drug"><div class="deck-eyebrow">02 / 怪物卡</div><div id="deckBoss" class="deck-boss" hidden><strong>⚠ 六星危險 Boss</strong><small id="deckBossText"></small><a id="deckBossSource" target="_blank" rel="noopener noreferrer">原始警示</a></div><div class="deck-stars" id="deckDrugStars" hidden></div><small class="deck-tier" id="deckDrugTier" hidden></small><div id="realMixInk" class="swatch" aria-hidden="true"></div><h4 id="mixInkName">尚未選擇藥物卡</h4><p class="deck-warning" id="deckDrugWarning" hidden></p></article>
+  <article class="deck-card deck-result"><div class="deck-eyebrow">03 / 玩家融合卡</div><span id="deckFoilName" class="foil-badge" hidden></span><div class="deck-stars" id="deckFusionStars" hidden></div><small class="deck-tier" id="deckFusionTier" hidden></small><div id="realMixThird" class="swatch" aria-hidden="true"></div><h4 id="deckFusionTitle">尚未融合</h4><small id="realMixRgb"></small></article>
  </div>
  <div id="realFusionResult" class="mechanism-tile" hidden>
   <p id="realFusionName" role="status"></p>
@@ -551,6 +562,7 @@ function makeCatalog(rows, curated, extraAliases){
   const referenceKey=({'sertraline hydrochloride':'sertraline','quetiapine fumarate':'quetiapine'})[key]??key;
   const info=details.get(referenceKey);
   return {key,referenceKey,ingredient:name,name:info?info.label.split('（')[0]:name,label:info?(key===referenceKey?info.label:info.label+' · '+name):name,
+   brandCount:new Set(brands.map(normalizeName).filter(b=>b&&b!==key)).size,
    aliases:[...new Set([key,...brands,...(aliasMap.get(referenceKey)??[]),...(info?.aliases??[])].map(normalizeName))],info};
  });
 }
@@ -916,6 +928,32 @@ function renderSpecialCns(rec){
  }
 }
 $('avoidChoice').onchange=()=>renderSpecialCns(byKey.get($('drugRef').value));
+const deckRarityNames=['','普通','少見','稀有','超稀有','特殊閃卡'];
+function emotionRarity(v,template,chosen){
+ const [a,r,c]=v;
+ const contrast=(a>=75&&r<=30)||(a>=65&&r>=75&&c>=70)||(c<=25&&r>=75);
+ const ordinary=/^(沉靜|安定|平穩)/.test(template)&&c>=35&&c<=68;
+ let stars=ordinary?1:2;
+ if(chosen==='矛盾'||contrast)stars=3;
+ if((a>=85&&r<=22)||(a>=80&&r>=80&&c<=20))stars=4;
+ return {stars,contrast};
+}
+function fusionRarity(v,baseTier,chosen,bodySelected){
+ const [a,r,c]=v;
+ // Visual deck rules use self-report only; no dose, adverse effect, or pharmacology is scored.
+ const intense=Number(a>=78)+Number(r>=78)+Number(c<=22);
+ const foil=(a>=80&&r<=25)?'安靜的警報':(a>=65&&r>=75&&c>=70)?'緊繃與掌控':(chosen==='矛盾'&&bodySelected&&a>=60&&r>=60)?'兩股力':null;
+ const stars=foil?5:intense>=2?4:(baseTier>=3||intense>=1||(chosen&&bodySelected))?3:Math.max(1,baseTier);
+ return {stars,foil};
+}
+function showDeckRarity(starId,tierId,stars,caption,show=true){
+ const el=$(starId), tag=$(tierId);
+ el.hidden=!show||!stars;tag.hidden=!show;
+ el.textContent=stars?'★'.repeat(stars):'';
+ el.setAttribute('aria-label',stars?caption+'，'+stars+' 星':'不評級');
+ tag.textContent=show?caption:'';
+ el.closest('.deck-card').dataset.tier=String(stars||0);
+}
 function renderRealVisual(){
  const rec=byKey.get($('drugRef').value);
  renderPreUse(rec);
@@ -950,8 +988,29 @@ function renderRealVisual(){
  $('sceneBeatValue').textContent=beat+'／8 拍';
  const baseName=body?.name??(custom?'自訂（暫用當前情緒）':($('emotionCardName').value||nearest(state.v).name));
  $('bodyColorName').textContent=baseName;
- $('deckDrugStars').hidden=!rec;
- $('deckFusionStars').hidden=!rec||weight===0;
+ const explicitEmotion=$('emotionCardName').value;
+ const emotionalBase=!body||hitop, selectedBody=!!body&&!hitop&&input!=='neutral';
+ const em=emotionRarity(state.v,nearest(state.v).name,explicitEmotion);
+ const baseTier=emotionalBase?em.stars:1;
+ $('spectrumRarity').textContent='★'.repeat(em.stars)+' · '+deckRarityNames[em.stars];
+ showDeckRarity('deckMoodStars','deckMoodTier',baseTier,deckRarityNames[baseTier]);
+ const names=rec?.brandCount??0, dStar=names===0?0:names===1?3:names<=3?2:1;
+ showDeckRarity('deckDrugStars','deckDrugTier',dStar,names?('目錄 '+names+' 個商品名'):'未分級',!!rec);
+ const warning=rec?.info?.warning, wLabel=Object.hasOwn(reviewedTerms,rec?.key??'');
+ // Six is a warning badge only. Do not infer a boxed warning from unreviewed sources.
+ const boss=!!rec?.info?.cite&&(/黑框警示/.test(warning??'')||['midazolam','sertraline','fluoxetine hydrochloride','bupropion hydrochloride'].includes(rec.referenceKey));
+ $('deckBoss').hidden=!boss;
+ $('deckBoss').closest('.deck-card').classList.toggle('has-boss',boss);
+ $('deckBossText').textContent=boss?warning:'';
+ if(boss)$('deckBossSource').href=rec.info.cite;else $('deckBossSource').removeAttribute('href');
+ $('deckDrugWarning').hidden=!rec||boss;
+ $('deckDrugWarning').textContent=warning?'原始標籤警示另列':wLabel?'部分反應已核對':'具有未知風險';
+ const fusionActive=!!rec&&weight>0;
+ const deck=fusionRarity(state.v,em.stars,explicitEmotion,selectedBody);
+ showDeckRarity('deckFusionStars','deckFusionTier',deck.stars,deckRarityNames[deck.stars],fusionActive);
+ $('deckFoilName').hidden=!fusionActive||!deck.foil;
+ $('deckFoilName').textContent=deck.foil?'✦ '+deck.foil:'';
+ $('deckFoilName').closest('.deck-card').classList.toggle('foil',fusionActive&&!!deck.foil);
  $('deckFusionTitle').textContent=rec&&weight>0?baseName+' · '+fused.name:(rec?'深度或拍數為零':'尚未融合');
  $('mixInkName').textContent=rec?'藥卡 · '+rec.name:'尚未選擇藥物卡';
  $('realMixBody').style.background=rgb(base);

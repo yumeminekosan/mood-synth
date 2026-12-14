@@ -1,5 +1,5 @@
 <!doctype html><meta charset="utf-8"><title>情緒合成器 · 5 組試機</title>
-<h1>情緒合成器 v0.28 · 5 組情境試機</h1>
+<h1>情緒合成器 v0.29 · 5 組情境試機</h1>
 <p>每輪五個虛構情境，共五個。無真實對象、無真實藥量、不撥電話、不發訊息。</p>
 <p id="status">開始</p><pre id="summary"></pre><button id="download" disabled>下載可重播報告 JSON</button><iframe id="app" style="width:390px;height:560px" title="受測情緒合成器"></iframe>
 <script>
@@ -220,13 +220,13 @@ async function one(round, source, persona, i){
  q('#cardThreeAxisLink').click();expect(q('#cnsResearch').open,'第三張卡可直達摺疊的研究區');
  expect(q('#bodyColorTile').options.length>=20&&!!q('#bodyColorTile option[value=tingle]'),'有擴充身體感受且能選');
  q('#bodyMode').click();const b26=q('#bodyColorTile');b26.value='tingle';b26.dispatchEvent(new w.Event('change'));
- expect(q('#bodyColorName').textContent==='刺麻'&&q('.deck-base .deck-stars').textContent==='★★','感受卡是可選的二星造型');
+ expect(q('#bodyColorName').textContent==='刺麻'&&q('.deck-base .deck-stars').textContent==='★','單純身體感受採普通卡面');
  q('#clearDrugFilters').click();set('#drugSearch','');
  const len0=select.options.length;q('#showMoreDrugs').click();
  expect(select.options.length>len0+50,'可以展開更多條目而非固定只給前 60 條');
  set('#drugSearch','zaleplon');select.value='zaleplon';select.dispatchEvent(new w.Event('change'));
  set('#realMixDepth',2);set('#sceneBeat',6);
- expect(!q('#deckDrugStars').hidden&&!q('#deckFusionStars').hidden&&q('#deckFusionTitle').textContent.startsWith('刺麻 · '),'藥卡三星、融合卡四星且沿用底色命名');
+ expect(!q('#deckDrugTier').hidden&&!q('#deckFusionStars').hidden&&q('#deckFusionTitle').textContent.startsWith('刺麻 · '),'藥卡目錄版別、融合星級和底色命名');
  q('#moodMode').click();axisPicker.value='recent';axisPicker.dispatchEvent(new w.Event('change'));
  set('#axes label:nth-child(3) input',58);
  expect(q('#cardOneStudy').textContent.includes('認知重評')&&q('#color').style.background===q('#realMixBody').style.background,'首頁研究可跟最近調整軸，兩處情緒 RGB 一致');
@@ -280,6 +280,22 @@ async function one(round, source, persona, i){
  expect(handed===2&&qaSaved().draft==='測試訊息，不送出'&&q('#helpStatus').textContent.includes('尚未確認接通'),'面板呼叫只交接裝置，編輯不覆蓋預設');
  q('#undoHelp').click();
  expect(!JSON.stringify(w.makeJournalBackup(qaSaved())).includes(mock)&&!JSON.stringify(w.makeJournalBackup(qaSaved())).includes('測試訊息，不送出'),'備份不含 sitter 號碼與求救草稿');
+ const setAxes29=(a,r,c)=>[a,r,c].forEach((n,k)=>set('#axes label:nth-child('+(k+1)+') input',n));
+ q('#moodMode').click();q('#emotionCardName').value='';
+ setAxes29(12,37,50);expect(q('#deckMoodStars').textContent==='★'&&q('#spectrumRarity').textContent.includes('普通'),'平穩情緒採普通卡');
+ setAxes29(90,90,12);
+ expect(q('#deckMoodStars').textContent==='★★★★'&&q('#deckFusionStars').textContent==='★★★★','高度自評張力可出高星，非藥效');
+ setAxes29(88,18,50);
+ expect(q('#deckFusionStars').textContent==='★★★★★'&&!q('#deckFoilName').hidden&&q('#deckFoilName').textContent.includes('安靜的警報'),'高焦慮低喚醒對應特殊閃卡');
+ const foil29=q('#deckFoilName').textContent, fusion29=q('#deckFusionStars').textContent;
+ set('#drugSearch','midazolam');select.value='midazolam';select.dispatchEvent(new w.Event('change'));
+ expect(!q('#deckBoss').hidden&&q('#deckBossText').textContent.includes('呼吸抑制')&&q('#deckBossSource').href.startsWith('https://')&&q('#deckDrugStars').textContent.length<6,'六星 Boss 附核對過的警示來源，不提高收藏星級');
+ set('#realMixDepth',1);
+ expect(q('#deckFoilName').textContent===foil29&&q('#deckFusionStars').textContent===fusion29,'藥種和視覺深度不提高情緒收藏星級');
+ set('#drugSearch','zaleplon');select.value='zaleplon';select.dispatchEvent(new w.Event('change'));
+ expect(q('#deckBoss').hidden&&!q('#deckBossSource').hasAttribute('href')&&!q('#deckDrugTier').hidden,'換藥會清掉上一張嚴重警示，目錄等級獨立顯示');
+ set('#realMixDepth',0);
+ expect(q('#deckFoilName').hidden&&q('#deckFusionStars').hidden&&!q('.deck-result').classList.contains('foil'),'未融合時不顯示閃卡或星級');
  localStorage.removeItem(caseKey);
  return {persona:persona.name,axis:values,originalMood,combination,ack,checks};
 }
@@ -301,6 +317,6 @@ async function run(){
  Q('#status').textContent='完成 · '+count+'/5 組通過界面檢查。這不是臨床驗證，也不代表真實使用者感受。';
  Q('#download').disabled=false;localStorage.removeItem(keyName);
 }
-Q('#download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({seed:20261214,results},null,2)],{type:'application/json'}));a.download='mood-v0.28-5-cases.json';a.click()};
+Q('#download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({seed:20261214,results},null,2)],{type:'application/json'}));a.download='mood-v0.29-5-cases.json';a.click()};
 run().catch(e=>Q('#status').textContent=String(e));
 </script>
