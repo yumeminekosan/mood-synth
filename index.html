@@ -382,13 +382,172 @@ footer { padding:.75rem 0 0; border-top:1px solid var(--line); }
 .puzzle-deck .deck-drug .deck-stars,.puzzle-deck .deck-result .deck-stars{color:#272946}
 .puzzle-deck .deck-drug .deck-boss small{color:#fff4eb}
 .deck-result .foil-badge:not([hidden]){display:inline-block!important;color:#272946;background:transparent;border:0;border-radius:0;padding:0;font-size:.74rem;align-self:flex-start}
-</style><main><header><div class="reference-field" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="eyebrow">版本 0.32.2 · 試閱</div><h1>情緒合成器</h1><p class="sub">把感受調成一種顏色。把同時發生的事留在時間線上。</p><p id="storage" class="sub" role="status"></p><div class="row quick-actions" aria-label="快速求助"><button id="quickHelp" type="button">我感到不適</button><a id="quickSitter" class="call-sitter" hidden>呼叫 sitter</a></div><p id="quickHelpStatus" role="status"></p><button id="undoQuickHelp" type="button" hidden>撤回剛才的標記</button></header>
+
+.mobileCoverEditor,.mobileCoverEyebrow{display:none}
+@media(max-width:640px){
+ .has-mobile-views #viewSelf #mix{margin:0 0 .65rem;font-size:1.55rem;font-weight:660;letter-spacing:.015em}
+ .has-mobile-views #viewSelf .nordic-spectrum{display:block;margin:0}
+ .has-mobile-views #viewSelf .nordic-readout{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:.12rem;min-height:clamp(16rem,45vh,22rem);background:#181c3f;border-radius:2px;isolation:isolate;padding:0;border:0}
+ .has-mobile-views #viewSelf #color{position:absolute;inset:0 0 5.5rem;margin:0;width:100%;height:auto;min-height:0;border:0;border-radius:0;z-index:-1}
+ .has-mobile-views #viewSelf #match,.has-mobile-views #viewSelf #reading,.has-mobile-views #viewSelf #spectrumRarity{margin:0;padding:0 1rem;color:#f6eee6}
+ .has-mobile-views #viewSelf #match{order:1;font-family:Georgia,"Noto Serif CJK TC","Songti SC",serif;font-size:1.12rem;line-height:1.2}
+ .has-mobile-views #viewSelf #reading{order:2;font-size:.74rem;color:#e0dfeb}
+ .has-mobile-views #viewSelf #spectrumRarity{order:3;font-size:.76rem;margin-bottom:.6rem;color:#edc881}
+ .has-mobile-views .mobileCoverEditor{display:block;margin:1rem 0 .55rem;border:0}
+ .has-mobile-views .mobileCoverEditor > summary{display:flex;justify-content:space-between;align-items:center;min-height:50px;padding:.45rem .85rem;background:#4f6aff;color:#080a19;font-size:1rem;font-weight:730;list-style:none;border:0;border-radius:2px;cursor:pointer}
+ .has-mobile-views .mobileCoverEditor > summary::-webkit-details-marker{display:none}
+ .has-mobile-views .mobileCoverEditor > summary::after{content:'＋';font-size:1rem}
+ .has-mobile-views .mobileCoverEditor[open]>summary{background:none;color:#f6eee6;border-bottom:1px solid #535671}
+ .has-mobile-views .mobileCoverEditor[open] > summary::after{content:'−'}
+ .has-mobile-views .mobileCoverEditor .mobile-main-action{margin-top:.55rem}
+ .has-mobile-views #viewSelf .nordic-controls:not(:has(*)){display:none}
+ .has-mobile-views #viewSelf .mobile-cover-more{margin:.4rem 0 .55rem;border-top:1px solid #3a3a51;border-bottom:1px solid #3a3a51}
+ .has-mobile-views #viewSelf .mobile-cover-more >summary{min-height:44px;padding:.62rem .05rem;color:#dcd8e4;font-weight:550}
+ .has-mobile-views #viewSelf .mobile-cover-more .mobile-fold{padding-left:.55rem}
+ .has-mobile-views #viewSelf #status:empty{display:none}
+}
+@media(max-width:640px){
+ .has-mobile-views #viewSelf #mix,.has-mobile-views #viewSelf #match{position:absolute;width:1px;height:1px;padding:0;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+ .has-mobile-views #viewSelf .nordic-readout{margin-top:.72rem;min-height:clamp(17rem,47vh,24rem)}
+ .has-mobile-views #viewSelf #color{inset:0 0 3.45rem}
+ .has-mobile-views #viewSelf .mobileCoverTitle{order:0;align-self:flex-start;max-width:calc(100% - 2rem);margin:0 1rem 1.4rem;padding:.65rem .9rem;background:#181c3f;color:#f7f0e8;font:600 clamp(1.45rem,8vw,2.4rem)/1.05 Georgia,"Noto Serif CJK TC","Songti SC",serif;letter-spacing:.02em;white-space:pre-line;overflow-wrap:anywhere}
+ .has-mobile-views #viewSelf #reading{padding-top:.25rem}
+ .has-mobile-views #viewSelf #spectrumRarity{margin-bottom:.6rem}
+ .has-mobile-views #viewSelf:has(.mobileCoverEditor[open]) .nordic-readout{min-height:8.5rem}
+ .has-mobile-views #viewSelf:has(.mobileCoverEditor[open]) .mobileCoverTitle{font-size:1.1rem;line-height:1.15;white-space:normal;margin-bottom:.65rem;padding:.35rem .5rem}
+}
+#atlasHeader {margin:.55rem 0 .65rem}
+.atlas-kicker,.atlas-hero-bar {display:flex;justify-content:space-between;gap:.5rem;font-size:.69rem;font-weight:600;letter-spacing:.07em}
+.atlas-kicker {color:#d4cfe1;margin:0 0 .4rem}
+.atlas-switch {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem}
+.atlas-switch button {text-align:left;min-height:44px;border:1px solid #3b3e58;background:#121422;color:#f4ece4;font-size:.88rem;padding:.43rem .55rem;border-radius:2px;white-space:normal}
+.atlas-switch button>span {font:600 .64rem ui-monospace,monospace;color:#b8b2cb;margin-right:.3rem}
+#atlasSelf[aria-pressed=true] {border-color:#8f9efc;box-shadow:inset 0 -2px #4f6aff;background:#181c3f}
+#atlasHi[aria-pressed=true] {border-color:#eda589;box-shadow:inset 0 -2px #da7656;background:#181c3f}
+#atlasHiPage {border:0;padding:0;margin:.6rem 0;background:transparent}
+#atlasSelfPage[hidden],#atlasHiPage[hidden] {display:none!important}
+#atlasPlate {display:block;min-height:0;background:#181c3f;border:0;padding:.75rem 1rem .8rem;color:#fff7ed;margin:0;border-radius:2px}
+.atlas-hero-bar {color:#e1dbee;align-items:baseline;flex-wrap:wrap}
+#atlasPlate h2 {font-family:Georgia,"Noto Serif CJK TC","Songti TC",serif;font-weight:700;font-size:clamp(1.45rem,6vw,2.5rem);line-height:1.1;margin:.7rem 0 .65rem;letter-spacing:-.025em}
+.atlas-colors {display:grid;grid-template-columns:repeat(3,1fr);gap:2px;height:.6rem;padding:0}
+.atlas-colors span {background:var(--atlas-slice,#777)}
+#hitopControls {padding:.4rem .2rem 0}
+#hitopLimit {margin:.25rem 0 .4rem}
+#hitopControls .atlas-axes {display:grid;gap:0}
+.atlas-axes label {display:grid;grid-template-columns:1fr auto;gap:0 .3rem;border-top:1px solid #35384c;margin:0;padding:.35rem 0;color:#f4ece4}
+.atlas-axes label small,.atlas-axes output {font:600 .75rem ui-monospace,monospace;color:#d2d2ef}
+.atlas-axes input {grid-column:1/-1;min-height:28px;margin:0;accent-color:#9c9dfb}
+#atlasApply {text-align:left;display:flex;justify-content:space-between;gap:1rem;width:100%;min-height:44px;margin:.35rem 0;border-color:#8b96fc;border-radius:2px;background:#4f6aff;color:#080a24;font-weight:700}
+#atlasApply:hover {background:#8599ff;color:#080a24}
+.atlas-source {margin:.5rem 0;padding:.4rem 0;border-top:1px solid #35384c;color:#d8d6e5}
+.atlas-source p,.atlas-local-note {font-size:.76rem;color:#c4bdcc;margin:.35rem 0}
+#spectrumHiTOP,#spectrumRGBMode {display:none!important}
+@media(max-width:640px) {
+ .has-mobile-views #viewSelf:has(#atlasSelfPage:not([hidden])) .nordic-readout {min-height:clamp(15rem,41svh,23rem)}
+ .has-mobile-views #viewSelf:has(.mobileCoverEditor[open]) .nordic-readout {min-height:7.25rem}
+ .has-mobile-views #viewSelf:has(.mobileCoverEditor[open]) #atlasHeader .atlas-kicker {display:none}
+}
+
+
+/* Content-led “cut, fold, join” design. This block affects mobile presentation only. */
+@media(max-width:640px){
+ :root{--app-gutter:16px;--nav-size:46px;--safety-size:48px}
+ main.has-mobile-views>header{min-height:48px;margin:0 0 .38rem;border-bottom:1px solid #35384f}
+ main.has-mobile-views>header h1{font-size:.98rem;font-weight:630;letter-spacing:.055em}
+ main.has-mobile-views>header .reference-field{display:none}
+ main.has-mobile-views>header .eyebrow{font-size:.63rem}
+ .has-mobile-views #atlasHeader{margin:.3rem 0 .7rem}
+ .has-mobile-views .atlas-kicker{display:none}
+ .has-mobile-views .atlas-switch{grid-template-columns:1fr 1fr;gap:0;border-bottom:1px solid #393d53}
+ .has-mobile-views .atlas-switch button,
+ .has-mobile-views .atlas-switch button[aria-pressed=true]{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;box-shadow:none;padding:.1rem 0;min-height:44px;font-weight:550;color:#cfcbdb}
+ .has-mobile-views .atlas-switch button[aria-pressed=true]{border-bottom-color:#4f6aff;color:#fff8ef;font-weight:740}
+ .has-mobile-views .atlas-switch #atlasHi[aria-pressed=true]{border-bottom-color:#da7656}
+ .has-mobile-views .atlas-switch button>span{display:none}
+ .has-mobile-views #viewSelf:has(#atlasSelfPage:not([hidden])) .nordic-readout{min-height:clamp(14.4rem,41svh,24rem);margin:0;background:#181c3f;border-radius:0}
+ .has-mobile-views #viewSelf #color{inset:0 0 3.15rem;clip-path:polygon(0 0,100% 0,100% 79%,0 100%);border-radius:0}
+ .has-mobile-views #viewSelf .mobileCoverTitle{background:#181c3f;margin:0 .8rem .32rem;padding:.48rem .24rem;max-width:calc(100% - 1.6rem);font-size:clamp(1.55rem,8vw,2.55rem)}
+ .has-mobile-views #viewSelf #reading,.has-mobile-views #viewSelf #spectrumRarity{padding-inline:1.05rem}
+ .has-mobile-views #viewSelf:has(.mobileCoverEditor[open]) .nordic-readout{min-height:7.25rem}
+ .has-mobile-views #viewSelf:has(.mobileCoverEditor[open]) .mobileCoverTitle{font-size:1rem;margin-bottom:.12rem}
+ .has-mobile-views .mobileCoverEditor{margin:.62rem 0 .31rem}
+ .has-mobile-views .mobileCoverEditor>summary,.has-mobile-views #atlasApply{background:#4f6aff;color:#080a19;border-radius:0;border:none}
+ .has-mobile-views .mobileCoverEditor[open]>summary{background:none;color:#f6eee6;border-bottom:1px solid #535671}
+ .has-mobile-views #viewSelf .mobile-cover-more{margin:.3rem 0;padding:0;border-bottom:0}
+ .has-mobile-views #viewSelf .atlas-local-note{margin:.72rem 0 0;color:#b4adc1}
+ .has-mobile-views #atlasHiPage{margin:0}
+ .has-mobile-views #atlasPlate{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;isolation:isolate;min-height:clamp(9rem,25svh,14rem);padding:.8rem 1rem;background:#181c3f;border-radius:0}
+ .has-mobile-views #atlasPlate h2{order:1;font-size:clamp(1.47rem,6vw,2.1rem);margin:0;color:#fff5eb;background:#181c3f;padding:.18rem 0}
+ .has-mobile-views #atlasPlate .atlas-hero-bar{order:2;background:#181c3f;font-size:.69rem}
+ .has-mobile-views #atlasPlate .atlas-hero-bar span{display:none}
+ .has-mobile-views #atlasPlate .atlas-colors{position:absolute;inset:0 0 2.6rem;height:auto;gap:0;grid-template-columns:1fr 1.75fr 1fr;clip-path:polygon(0 0,100% 0,100% 77%,0 100%);z-index:-1}
+ .has-mobile-views #hitopControls{padding:.35rem 0 0}
+ .has-mobile-views .atlas-axes label{padding:.32rem 0}
+ .has-mobile-views #atlasApply{margin-top:.5rem}
+ .has-mobile-views #mechanismPuzzle>h2,.has-mobile-views #timelineSection h2{border-left:0;padding-left:0;font-size:1.27rem}
+ .has-mobile-views #mechanismPuzzle .editorial-fusion-intro{display:none}
+ .has-mobile-views #mechanismPuzzle #puzzleAxes{line-height:1.3}
+ .has-mobile-views #realMixPanel .deck-legend-note{border-top:1px solid #393d53;margin:.55rem 0 0;color:#d7d2e3}
+ .has-mobile-views #realMixPanel .deck-legend-note>summary{display:flex;align-items:center;min-height:44px;font-size:.85rem;cursor:pointer}
+ .has-mobile-views #realMixPanel .deck-legend-note>summary::after{content:'＋';margin-left:auto}
+ .has-mobile-views #realMixPanel .deck-legend-note[open]>summary::after{content:'−'}
+ .has-mobile-views #realMixPanel .deck-result{position:relative;border-top:0;box-shadow:inset 0 4px #6435e7}
+ .has-mobile-views #realMixPanel .deck-result .cover-art{clip-path:polygon(0 0,100% 0,100% 88%,0 100%);border:0;border-radius:0}
+ .has-mobile-views .quick-actions{padding:2px var(--app-gutter);background:#111323;border-color:#30334a}
+ .has-mobile-views .quick-actions #quickHelp{background:#efa888;color:#241511;border:0}
+ .has-mobile-views #mobileWayfinding{background:#111323}
+ .has-mobile-views #mobileWayfinding button[aria-current=page]{background:none;border-top-color:transparent;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:#8190ff}
+ .has-mobile-views footer{border-top:0;margin-top:.6rem;color:#b9b2c5}
+}
+@media(max-width:640px){
+ .has-mobile-views #viewSelf:has(.mobileCoverEditor[open]) #atlasSelfPage .nordic-readout{min-height:7.25rem}
+ main.has-mobile-views>header{background:#e9e4d8;margin-inline:calc(-1 * var(--app-gutter));padding-inline:var(--app-gutter);color:#181c3f;border-color:#a8a194}
+ main.has-mobile-views>header h1,main.has-mobile-views>header .eyebrow{color:#181c3f}
+ .has-mobile-views #mobileWayfinding{background:#e9e4d8}
+ .has-mobile-views #mobileWayfinding button{color:#45445e}
+ .has-mobile-views #mobileWayfinding button[aria-current=page]{color:#181c3f;text-decoration-color:#3e4dbe}
+ .has-mobile-views .quick-actions{background:#e9e4d8;border-color:#aaa397}
+}
+@media(max-width:640px){
+ .has-mobile-views #atlasSelfPage>section{margin:0;padding:0;border:0;background:none;box-shadow:none;border-radius:0}
+ .has-mobile-views .atlas-switch #atlasSelf[aria-pressed=true],.has-mobile-views .atlas-switch #atlasHi[aria-pressed=true]{background:none;box-shadow:none}
+ .has-mobile-views #atlasPlate .atlas-hero-bar{gap:0}
+ .has-mobile-views #timelineSection{border:0;background:none}
+}
+@media(max-width:640px){
+ .has-mobile-views #viewSelf #color{inset:0 0 8.8rem}
+ .has-mobile-views #viewSelf .mobileCoverTitle{background:none;margin:0 1.04rem .48rem;padding:0;max-width:calc(100% - 2rem)}
+ .has-mobile-views #viewSelf:has(.mobileCoverEditor[open]) #color{inset:0 0 4.8rem}
+ .has-mobile-views #viewSelf:has(.mobileCoverEditor[open]) .mobileCoverTitle{padding:0;margin-bottom:.2rem}
+ .has-mobile-views #hitopControls{background:#e9e4d8;color:#181c3f;padding:.43rem 1rem .55rem}
+ .has-mobile-views #hitopControls #hitopLimit,.has-mobile-views #hitopControls .atlas-axes label,
+ .has-mobile-views #hitopControls .atlas-axes label small,.has-mobile-views #hitopControls .atlas-axes output{color:#181c3f}
+ .has-mobile-views #hitopControls .atlas-source p,.has-mobile-views #hitopControls .atlas-source{color:#373851}
+ .has-mobile-views #hitopControls .atlas-axes label,.has-mobile-views #hitopControls .atlas-source{border-top-color:#b0aa9c}
+ .has-mobile-views #hitopControls .atlas-source a{color:#071d82}
+ .has-mobile-views #hitopControls input{accent-color:#3d50d0}
+ .has-mobile-views #hitopControls :focus-visible{outline-color:#071d82}
+}
+@media(max-width:640px){
+ .has-mobile-views #hitopControls .atlas-source>summary{color:#181c3f;min-height:44px;display:flex;align-items:center}
+ .has-mobile-views #hitopControls .atlas-source>summary::before{content:'＋';margin-right:.45rem}
+ .has-mobile-views #hitopControls .atlas-source[open]>summary::before{content:'−'}
+}
+</style><main><header><div class="reference-field" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="eyebrow">版本 0.32.5</div><h1>情緒合成器</h1><p class="sub">把感受調成一種顏色。把同時發生的事留在時間線上。</p><p id="storage" class="sub" role="status"></p><div class="row quick-actions" aria-label="快速求助"><button id="quickHelp" type="button">我感到不適</button><a id="quickSitter" class="call-sitter" hidden>呼叫 sitter</a></div><p id="quickHelpStatus" role="status"></p><button id="undoQuickHelp" type="button" hidden>撤回剛才的標記</button></header>
 <nav id="mobileWayfinding" aria-label="主要視圖">
 <button type="button" data-view="self" aria-current="page">自評</button>
 <button type="button" data-view="fusion">融合</button>
 <button type="button" data-view="diary">日記</button>
 </nav>
-<div id="viewSelf"><section aria-labelledby="mix"><h2 id="mix">01 / 我的情緒光譜</h2><div class="nordic-spectrum"><div class="nordic-controls"><label>情緒卡名稱<select id="emotionCardName"><option value="">由三軸自動命名</option><option>悲傷</option><option>平靜</option><option>憤怒</option><option>害怕</option><option>喜悅</option><option>麻木</option><option>矛盾</option></select></label><div id="axes"></div></div><div class="nordic-readout"><div id="color" class="swatch" aria-hidden="true"></div><p id="reading"></p><p id="match" aria-live="polite"></p><p id="spectrumRarity" class="deck-stars"></p></div></div><p class="sub nordic-spectrum-note">焦慮、控制感、喚醒度分別畫成 R、G、B。這是自評的配色，不是 HiTOP 臨床分數。</p><p class="sub">最近模板由三軸等權距離得出，不是診斷。色軸不能判定個人的 CNS 環路、受體訊號或神經連接變化。</p><details id="personalColorPanel"><summary>學習我的情緒顏色（僅此瀏覽器）</summary>
+<div id="viewSelf">
+<div id="atlasHeader">
+ <div class="atlas-kicker"><span>感受年鑑 · 兩個視角</span><span>本機試閱</span></div>
+ <div class="atlas-switch" role="group" aria-label="色譜視角">
+  <button type="button" id="atlasSelf" aria-controls="atlasSelfPage" aria-pressed="true"><span>01</span> 此刻自評</button>
+  <button type="button" id="atlasHi" aria-controls="atlasHiPage" aria-pressed="false"><span>02</span> HiTOP 色譜</button>
+ </div>
+</div>
+<div id="atlasSelfPage"><section aria-labelledby="mix"><h2 id="mix">01 / 我的情緒光譜</h2><div class="nordic-spectrum"><div class="nordic-controls"><label>情緒卡名稱<select id="emotionCardName"><option value="">由三軸自動命名</option><option>悲傷</option><option>平靜</option><option>憤怒</option><option>害怕</option><option>喜悅</option><option>麻木</option><option>矛盾</option></select></label><div id="axes"></div></div><div class="nordic-readout"><div id="color" class="swatch" aria-hidden="true"></div><p id="reading"></p><p id="match" aria-live="polite"></p><p id="spectrumRarity" class="deck-stars"></p></div></div><p class="sub nordic-spectrum-note">焦慮、控制感、喚醒度分別畫成 R、G、B。這是自評的配色，不是 HiTOP 臨床分數。</p><p class="sub">最近模板由三軸等權距離得出，不是診斷。色軸不能判定個人的 CNS 環路、受體訊號或神經連接變化。</p><details id="personalColorPanel"><summary>學習我的情緒顏色（僅此瀏覽器）</summary>
 <p class="sub">選擇上方的情緒卡名稱或使用最接近的模板，調好三軸，再挑一個你想用的顏色。相近的自評會參考你標過的樣本。顏色和稀有度分開擬合；稀有度不代表嚴重度或普遍頻率。這不是對情緒、藥物或身體狀態的預測。</p>
 <div class="row"><label><input type="checkbox" id="personalColorEnabled" checked> 使用個人配色與標過的情緒稀有度</label></div>
 <div class="row"><label>此刻想用的顏色 <input id="personalColorInput" type="color" value="#8d79b4"></label><label>我給這個情緒的稀有度（可選） <select id="personalColorStars"><option value="">不評星</option><option value="1">1 · 普通</option><option value="2">2 · 少見</option><option value="3">3 · 稀有</option><option value="4">4 · 超稀有</option><option value="5">5 · 特殊</option></select></label><button id="personalColorAdd" type="button">記下這個樣本</button></div>
@@ -402,19 +561,30 @@ footer { padding:.75rem 0 0; border-top:1px solid var(--line); }
 <article id="axisResearchControl" class="mechanism-tile"><h3>控制感 · 以認知重評作對照</h3><p>研究辨認出與重評相關的前額系統，以及與情緒生成共有的額頂島葉系統。實驗重評不等於產品的自評控制感。</p><a href="https://pubmed.ncbi.nlm.nih.gov/38519748/" target="_blank" rel="noopener noreferrer">看兩個獨立 fMRI 樣本</a></article>
 <article class="mechanism-tile"><h3>為何不把分數換成腦狀態</h3><p>另一項跨資料集研究未找到能跨資料集解釋個體重評能力的共享神經特徵。BOLD 不是直接量到受體作用，也不是連接數。</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13781778/" target="_blank" rel="noopener noreferrer">看 NIDER 多資料集研究</a></article>
 </div><details id="bpdResearchIntro"><summary>邊緣型人格障礙（BPD）：情緒變化研究</summary><p>一項用日常多次自評比較 BPD 和憂鬱症患者的研究，發現 BPD 組的情緒波動較大。這是在群體中觀察到的變化，不用來判斷你是否有 BPD 或估算藥物反應。</p><a href="https://pubmed.ncbi.nlm.nih.gov/18729616/" target="_blank" rel="noopener noreferrer">看原始日常自評研究</a></details>
-<p><a id="cnsToHiTop" href="#realMixHeading">在拼圖切換 HiTOP 主題</a></p></details>
+<p><a id="cnsToHiTop" href="#atlasHiPage">打開 HiTOP 色譜</a></p></details>
 <button id="spectrumHiTOP" type="button" aria-pressed="false">在光譜調 HiTOP RGB</button><p id="spectrumRGBMode" class="sub"></p>
- <div id="hitopControls" hidden>
-  <p id="hitopLimit" class="sub">借用 HiTOP 的三個維度作為色彩主題。滑桿不是症狀分數，也不代表 CNS 活動或藥效。<a href="https://pubmed.ncbi.nlm.nih.gov/28333488/" target="_blank" rel="noopener noreferrer">原始框架</a></p>
-  <div class="grid">
-   <label>內化 · R <output id="hitopROut">50</output><input id="hitopR" type="range" min="0" max="100" value="50" aria-describedby="hitopLimit"></label>
-   <label>疏離 · G <output id="hitopGOut">50</output><input id="hitopG" type="range" min="0" max="100" value="50" aria-describedby="hitopLimit"></label>
-   <label>去抑制型外化 · B <output id="hitopBOut">50</output><input id="hitopB" type="range" min="0" max="100" value="50" aria-describedby="hitopLimit"></label>
+
+<details><summary>查看模板與座標</summary><ol id="templates"></ol></details></section></div>
+<section id="atlasHiPage" aria-labelledby="atlasHiTitle" hidden>
+  <header id="atlasPlate">
+    <div class="atlas-hero-bar"><span>第二頁 / 研究框架</span><output id="atlasColorValue" aria-label="色譜 RGB 數值">RGB 128 · 128 · 128</output></div>
+    <h2 id="atlasHiTitle" tabindex="-1">感受的另一個座標</h2>
+    <div class="atlas-colors" aria-hidden="true"><span></span><span></span><span></span></div>
+  </header>
+  <div id="hitopControls" aria-describedby="hitopLimit">
+   <p id="hitopLimit" class="sub">從 HiTOP 借三個維度做配色。這是你選的色譜，不是量表、診斷或藥效評估。</p>
+   <div class="atlas-axes">
+    <label><span>內化 <small>R</small></span><output id="hitopROut" for="hitopR">50</output><input id="hitopR" type="range" min="0" max="100" value="50" aria-describedby="hitopLimit"></label>
+    <label><span>疏離 <small>G</small></span><output id="hitopGOut" for="hitopG">50</output><input id="hitopG" type="range" min="0" max="100" value="50" aria-describedby="hitopLimit"></label>
+    <label><span>去抑制型外化 <small>B</small></span><output id="hitopBOut" for="hitopB">50</output><input id="hitopB" type="range" min="0" max="100" value="50" aria-describedby="hitopLimit"></label>
+   </div>
+   <button type="button" id="atlasApply">用這個顏色做拼圖 <span aria-hidden="true">↗</span></button>
+   <details class="atlas-source"><summary>為何只有三條軸？</summary><p>完整 HiTOP 涵蓋更多維度與不同層次。這裡選三條作 RGB 通道，沒有把你當下的情緒自動換算成光譜分數。<a href="https://www.hitop-system.org/the-framework" target="_blank" rel="noopener noreferrer">HiTOP Society 原始框架</a></p></details>
   </div>
- </div>
-<details><summary>查看模板與座標</summary><ol id="templates"></ol></details></section>
+</section>
+<p class="atlas-local-note">日記只存本機。首次保存沿用目前瀏覽器的舊資料，舊版記錄保留；新版保存後不會同步舊分頁的新增。</p>
 </div>
-<section id="mechanismPuzzle"><h2>02 / 拼圖融合</h2><p class="sub">原始感受 ＋ 真實藥物卡 → 第三張卡。深度與場景拍數決定視覺融合的程度。</p>
+<section id="mechanismPuzzle"><h2>02 / 拼圖融合</h2><p class="sub editorial-fusion-intro">原始感受 ＋ 真實藥物卡 → 第三張卡。深度與場景拍數決定視覺融合的程度。</p>
 <div class="grid nordic-fusion-inputs"><article class="mechanism-tile"><h3>1 · 我現在的感受</h3><p id="puzzleAxes"></p>
 <div id="puzzleSwatch" class="swatch" aria-hidden="true"></div><p id="puzzleWords"></p></article>
 <article class="mechanism-tile"><h3>2 · 藥物卡</h3><label>搜尋成分或商品名<input id="drugSearch" type="search" maxlength="110" autocomplete="off" aria-describedby="drugSearchCount" placeholder="例如：舍曲林、Zoloft、ibuprofen"></label><div class="row"><button type="button" id="verifiedToggle" aria-pressed="false">只看人工核對</button><button type="button" id="cnsOnly" aria-pressed="false">中樞神經／精神科</button>
@@ -434,7 +604,7 @@ footer { padding:.75rem 0 0; border-top:1px solid var(--line); }
  <label><span><span id="mixDepthLabel">融合深度</span> <output id="realMixWeight">0／4 格</output></span><input id="realMixDepth" type="range" min="0" max="4" value="0" aria-describedby="realMixLimit"></label>
  <label id="sceneBeatRow">場景進度 <output id="sceneBeatValue">6 拍</output><input id="sceneBeat" type="range" min="0" max="8" value="6" aria-describedby="realMixLimit"></label>
  </div>
- <p class="sub deck-legend">情緒星預設按圖鑑，有標記時可用本機擬合。融合卡有本人事後記錄時另列影響星，只表示自述變化的強度；無紀錄時沿用象徵星。怪物卡的收藏星只看本目錄的商品名數量，不代表臨床少見、藥效或安全。六星危險 Boss 是原始標籤警示，不是收藏等級。研究頻率另列。</p>
+
  <div class="puzzle-deck">
   <article class="deck-card deck-base"><div class="deck-eyebrow">01 / 玩家主題卡</div><div class="deck-stars" id="deckMoodStars"></div><small class="deck-tier" id="deckMoodTier"></small><div id="realMixBody" class="swatch" aria-hidden="true"></div><h4 id="bodyColorName">身體感受（未選）</h4></article>
   <article class="deck-card deck-drug"><div class="deck-eyebrow">02 / 怪物卡</div><h4 id="mixInkName">尚未選擇藥物卡</h4><div id="deckBoss" class="deck-boss" hidden><strong>⚠ 六星危險 Boss</strong><small id="deckBossText"></small><a id="deckBossSource" target="_blank" rel="noopener noreferrer">原始警示</a></div><div class="deck-stars" id="deckDrugStars" hidden></div><small class="deck-tier" id="deckDrugTier" hidden></small><p class="deck-warning" id="deckDrugWarning" hidden></p><div class="drug-print-key"><div id="realMixInk" class="swatch" aria-hidden="true"></div><span>目錄識別色</span></div></article>
@@ -447,6 +617,7 @@ footer { padding:.75rem 0 0; border-top:1px solid var(--line); }
 </svg>
 <span id="deckFoilName" class="foil-badge" hidden></span><div class="deck-stars" id="deckFusionStars" hidden></div><small class="deck-tier" id="deckFusionTier" hidden></small><small id="tarotCombination"></small><div class="cover-color"><div id="realMixThird" class="swatch tarot-art" aria-hidden="true"><span id="tarotGlyph"></span></div><small id="realMixRgb"></small></div></article>
  </div>
+ <details class="deck-legend-note"><summary>讀牌與星級說明</summary><p class="sub deck-legend">情緒星預設按圖鑑，有標記時可用本機擬合。融合卡有本人事後記錄時另列影響星，只表示自述變化的強度；無紀錄時沿用象徵星。怪物卡的收藏星只看本目錄的商品名數量，不代表臨床少見、藥效或安全。六星危險 Boss 是原始標籤警示，不是收藏等級。研究頻率另列。</p></details>
  <label id="symbolDeckPicker">融合牌組<select id="symbolDeckFamily">
  <option value="all">混合：全部牌組</option><option value="tarot">塔羅</option><option value="citadel">聖城</option><option value="weather">氣象</option><option value="echo">回聲</option><option value="classic">經典八張塔羅</option>
  </select></label>
@@ -701,12 +872,107 @@ const names=[
  ['僵住，覺得難以啟動','持續擔心，像有事還沒落定','張力很強，注意力反覆被拉回','衝動和不安很強，暫時難掌控節奏']
 ];
 const empty=()=>({v:[80,90,10],emoji:'',words:'',records:[],baseline:'',phone:'',draft:'',sitterName:''});
-const key='mood-synth-0.1';
-let persistent=true, state=empty(), lastMark=null, quickMark=null, paintedFusion=null, noise;
-try{const raw=localStorage.getItem(key);if(raw)state={...state,...JSON.parse(raw)};localStorage.setItem(key,JSON.stringify(state))}catch{persistent=false}
-const storageText=()=>{$('storage').textContent=persistent?'只保存在目前的瀏覽器':'本機儲存不可用。本次可記錄，關頁前可匯出。'};
+const key='mood-synth-diary-v2', legacyKey='mood-synth-0.1';
+// Intents are anchored to known records; untouched stale records are never written.
+const journalClone=x=>JSON.parse(JSON.stringify(x));
+const journalSame=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function journalDiff(before,after){
+ const map=x=>new Map(x.map(r=>[r.id,r]));
+ const from=map(before.records),to=map(after.records);
+ const rows=[...new Set([...from.keys(),...to.keys()])]
+  .filter(id=>!journalSame(from.get(id),to.get(id))).map(id=>[id,from.get(id),to.get(id)]);
+ const fields=Object.keys(after).filter(k=>k!=='records'&&!journalSame(before[k],after[k])).map(k=>[k,before[k],after[k]]);
+ return {rows,fields};
+}
+function journalApply(current,delta){
+ const next=journalClone(current),rows=new Map(next.records.map(r=>[r.id,r]));
+ for(const [id,from,to] of delta.rows){
+  const now=rows.get(id);
+  if(journalSame(now,to))continue;
+  if(!journalSame(now,from))return null;
+  if(to===undefined)rows.delete(id);else rows.set(id,to);
+ }
+ for(const [k,from,to] of delta.fields){
+  if(journalSame(next[k],to))continue;
+  if(!journalSame(next[k],from))return null;
+  next[k]=to;
+ }
+ next.records=[...rows.values()];
+ return next;
+}
+let persistent=!!globalThis.navigator?.locks, state=empty(), lastMark=null, quickMark=null, paintedFusion=null, noise;
+let journalChain=Promise.resolve(),journalPending=0,journalHalted=false;
+let journalSawNew=false;
+function readJournalState(){
+ const newRaw=localStorage.getItem(key);
+ if(newRaw!==null)journalSawNew=true;
+ if(journalSawNew&&newRaw===null)throw Error('new diary disappeared');
+ const source=newRaw!==null?key:legacyKey;
+ const raw=newRaw!==null?newRaw:localStorage.getItem(legacyKey);
+ const stored=raw===null?empty():JSON.parse(raw);
+ if(!stored||typeof stored!=='object'||!Array.isArray(stored.records)||stored.records.some(r=>!r||typeof r.id!=='string')||new Set(stored.records.map(r=>r.id)).size!==stored.records.length)throw Error('invalid diary');
+ return {raw,source,value:{...empty(),...stored}};
+}
+try{state=readJournalState().value}catch{persistent=false;journalHalted=true}
+let journalSnapshot=journalClone(state);
+const storageText=()=>$('storage').textContent=journalHalted?'日記內容或分頁操作衝突。本頁暫停寫入，先匯出再重新載入。':persistent?(journalPending?'正在寫入此瀏覽器…':'只保存在目前的瀏覽器'):'本瀏覽器無法安全協調分頁寫入。本次僅暫存本頁，關頁前可匯出。';
 function status(s){$('status').textContent=s}
-function save(s){try{localStorage.setItem(key,JSON.stringify(state))}catch{persistent=false}storageText();if(s)status(s+(persistent?'':'（僅本次頁面）'))}
+function refreshJournalState(){
+ if(journalPending||journalHalted)return;
+ try{
+  const latest=readJournalState().value;
+  if(journalSame(latest,journalSnapshot))return;
+  // Preserve unsaved typed contact/draft fields in the DOM; only persisted state is synchronized.
+  const previous=state;
+  state=latest;journalSnapshot=journalClone(latest);
+  for(const field of ['baseline','phone','draft','sitterName','words']){
+   const input=$(field==='words'?'inMyWords':field);
+   if(input.value===previous[field])input.value=latest[field];
+  }
+  refreshSitter();
+  renderAll();renderCohortHistory();
+ }catch{persistent=false;journalHalted=true;storageText()}
+}
+window.addEventListener('storage',event=>{if(event.storageArea===localStorage&&(event.key===key||event.key===null||(!journalSawNew&&event.key===legacyKey)))refreshJournalState()});
+function save(s,{clear=false}={}){
+ const desired=journalClone(state), original=journalSnapshot, delta=journalDiff(original,desired);
+ journalSnapshot=desired;
+ if(!persistent||journalHalted){
+  storageText();if(s)status(s+'（僅本次頁面，尚未寫入）');
+  return Promise.resolve(false);
+ }
+ if(!clear&&!delta.rows.length&&!delta.fields.length){if(s)status(s);return journalChain;}
+ journalPending++;storageText();if(s)status('正在保存…');
+ const task=journalChain.then(async()=>{
+  if(journalHalted)return false;
+  return navigator.locks.request(key+':write',{mode:'exclusive'},()=>{
+   const before=readJournalState(), merged=journalApply(before.value,delta);
+   if(!merged||(clear&&!journalSame(before.value,original))||localStorage.getItem(before.source)!==before.raw||(before.source===legacyKey&&localStorage.getItem(key)!==null))throw Error('write conflict');
+   localStorage.setItem(key,JSON.stringify(merged));journalSawNew=true;
+   // An explicit Clear is the only action permitted to remove the legacy snapshot.
+   if(clear){
+    try{
+     localStorage.removeItem(legacyKey);
+     if(localStorage.getItem(legacyKey)!==null) return 'partial-clear';
+    }catch{return 'partial-clear'}
+   }
+   return true;
+  });
+ }).catch(()=>{
+  persistent=false;journalHalted=true;return false;
+ }).then(ok=>{
+  journalPending--;
+  if(!journalPending&&ok)refreshJournalState();
+  storageText();
+  if(!ok)status('分頁衝突或無法寫入。本頁變更尚未儲存，先匯出再重新載入。');
+  else if(ok==='partial-clear')status('新版日記已清除，但無法清除舊版備份。關閉舊分頁後可再試。');
+  else if(clear)status('已清除新舊版日記。若仍開著舊版分頁，關閉而不要再保存。');
+  else if(s)status(s);
+  return ok;
+ });
+ journalChain=task;
+ return task;
+}
 function node(tag,text){let n=document.createElement(tag);n.textContent=text;return n}
 const uid=()=>globalThis.crypto?.randomUUID?.()??String(Date.now())+'-'+Math.random().toString(36).slice(2);
 function isoInput(){const t=new Date();return new Date(t-60000*t.getTimezoneOffset()).toISOString().slice(0,16)}
@@ -810,8 +1076,8 @@ function refreshSitter(){
 $('saveHelp').onclick=()=>{
  const phone=$('phone').value.trim();
  if(phone&&!sitterNumber(phone)){$('sitterSaveStatus').textContent='這個號碼無法用於呼叫。原設定沒有更動。';$('phone').focus();return;}
- state.phone=phone;state.draft=$('draft').value;state.sitterName=$('sitterName').value.trim();save();
- refreshSitter();$('sitterSaveStatus').textContent=persistent?'已保存到此裝置的瀏覽器。':'目前只能在這個分頁暫存。';
+ state.phone=phone;state.draft=$('draft').value;state.sitterName=$('sitterName').value.trim();const writing=save();
+ refreshSitter();$('sitterSaveStatus').textContent='正在保存…';void writing.then(ok=>$('sitterSaveStatus').textContent=ok?'已保存到此裝置的瀏覽器。':'目前只能在這個分頁暫存。');
 };
 function stopNoise(){if(noise){void noise.close();noise=null}$('noise').setAttribute('aria-pressed','false');$('noise').textContent='播放白噪音'}
 function markDiscomfort(){
@@ -852,7 +1118,7 @@ $('shareSitter').onclick=async()=>{
 };
 $('noise').onclick=async()=>{if(noise){stopNoise();return}try{const A=window.AudioContext||window.webkitAudioContext;const ctx=new A();noise=ctx;const buf=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),a=buf.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=buf;s.loop=true;g.gain.value=.025;s.connect(g).connect(ctx.destination);s.start();await ctx.resume();if(noise===ctx){$('noise').setAttribute('aria-pressed','true');$('noise').textContent='停止白噪音'}}catch{stopNoise();$('helpStatus').textContent='目前不能播放聲音。'}};
 
-$('clear').onclick=()=>{if(!confirm('清除本頁資料？已匯出的檔案不會被刪除。'))return;state=empty();lastMark=null;quickMark=null;$('undoQuickHelp').hidden=true;$('quickHelpStatus').textContent='';$('sitterSaveStatus').textContent='';refreshSitter();document.dispatchEvent(new Event('journal:cleared'));setForm();save('已清除本機記錄');renderAll();$('bodyColorTile').value=priorBodyPreset='neutral';$('avoidChoice').value='';$('researchAxisPicker').value='';$('emotionCardName').value='';$('customBodyText').value='';$('realMixDepth').value=0;$('sceneBeat').value=6;for(const id of ['hitopR','hitopG','hitopB'])$(id).value=50;setPuzzleMode(false);refreshRealPuzzle();$('drugRef').value='';$('drugSearch').value='';showDrugOptions();renderMechanism()};
+$('clear').onclick=()=>{if(!confirm('清除本頁資料？已匯出的檔案不會被刪除。'))return;state=empty();lastMark=null;quickMark=null;$('undoQuickHelp').hidden=true;$('quickHelpStatus').textContent='';$('sitterSaveStatus').textContent='';refreshSitter();setForm();void save('已清除本機記錄',{clear:true}).then(ok=>{if(ok)document.dispatchEvent(new Event('journal:cleared'))});renderAll();$('bodyColorTile').value=priorBodyPreset='neutral';$('avoidChoice').value='';$('researchAxisPicker').value='';$('emotionCardName').value='';$('customBodyText').value='';$('realMixDepth').value=0;$('sceneBeat').value=6;for(const id of ['hitopR','hitopG','hitopB'])$(id).value=50;setPuzzleMode(false);refreshRealPuzzle();$('drugRef').value='';$('drugSearch').value='';showDrugOptions();renderMechanism()};
 setForm();refreshSitter();storageText();renderAll();
 
 // Dimensionless deterministic adapter of the first-order two-state kinetics
@@ -1784,7 +2050,6 @@ function renderRealVisual(){
  $('moodMode').setAttribute('aria-pressed',String(!hitop&&input==='mood'));
  $('bodyMode').setAttribute('aria-pressed',String(!hitop&&input!=='mood'));
  $('bodyColorField').hidden=hitop;
- $('hitopControls').hidden=!hitop;
  $('spectrumHiTOP').setAttribute('aria-pressed',String(hitop));
  $('spectrumRGBMode').textContent=hitop?'目前融合會用下方的 HiTOP 底色。':'目前情緒底色來自上方三軸。';
  $('customBodyRow').hidden=hitop||!custom;
@@ -1873,7 +2138,7 @@ $('moodMode').onclick=()=>{
 };
 $('hitopMode').onclick=()=>setPuzzleMode(true);
 $('spectrumHiTOP').onclick=()=>setPuzzleMode($('hitopMode').getAttribute('aria-pressed')!=='true');
-$('cnsToHiTop').onclick=()=>{setPuzzleMode(true);$('hitopMode').focus({preventScroll:true})};
+
 for(const id of ['hitopR','hitopG','hitopB'])$(id).oninput=renderRealVisual;
 $('bodyColorTile').onchange=()=>{if($('bodyColorTile').value!=='mood')priorBodyPreset=$('bodyColorTile').value;renderRealVisual()};
 $('customBodyText').oninput=renderRealVisual;
@@ -2087,8 +2352,8 @@ function planJournalImport(state, backup){
    state.records=state.records.concat(plan.added);
    if(plan.baseline){state.baseline=plan.baseline;$('baseline').value=plan.baseline}
    previous={records:new Set(plan.added.map(r=>r.id)),baselineAfter:plan.baseline,baselineBefore};
-   save();renderAll();renderCohortHistory();reset();done.hidden=false;
-   msg.textContent='已加入 '+plan.added.length+' 筆。原有記錄、聯絡電話和求助草稿未更動。'+(persistent?'':'（僅本次頁面）');
+   const commit=save();renderAll();renderCohortHistory();reset();done.hidden=false;
+   msg.textContent='正在保存匯入…';void commit.then(ok=>msg.textContent=ok?'已加入 '+plan.added.length+' 筆；原有記錄、聯絡電話和草稿沒變。':'匯入內容僅在本分頁，尚未寫入。');
   }catch(err){reset();msg.textContent=err.message}
  };
  done.onclick=()=>{
@@ -2098,9 +2363,9 @@ function planJournalImport(state, backup){
    if($('baseline').value===state.baseline)$('baseline').value=previous.baselineBefore;
    state.baseline=previous.baselineBefore;
   }
-  previous=null;done.hidden=true;save();renderAll();renderCohortHistory();
+  previous=null;done.hidden=true;const commit=save();renderAll();renderCohortHistory();
   if(pending)showPlan();
-  msg.textContent='已撤回剛才匯入的資料；其他記錄保留。'+(persistent?'':'（僅本次頁面）');
+  msg.textContent='正在保存撤回…';void commit.then(ok=>msg.textContent=ok?'已撤回剛才匯入的資料；其他記錄保留。':'撤回僅在本分頁，尚未寫入。');
  };
 })();
 
@@ -2154,7 +2419,7 @@ function planJournalImport(state, backup){
   }
   if(scroll)window.scrollTo(0,0);
   if(focus) {
-   const head=by(groups[key][0])?.querySelector('h2');
+   const head=key==='self'&&!by('atlasHiPage').hidden?by('atlasHiTitle'):by(groups[key][0])?.querySelector('h2');
    if(head){head.setAttribute('tabindex','-1');head.focus({preventScroll:true});}
   }
  }
@@ -2175,7 +2440,33 @@ function planJournalImport(state, backup){
   const science=folding('研究、色軸與 HiTOP','mobileMoodResearch',learning);
   for(const node of [q('.nordic-spectrum-note'), c.querySelector('.nordic-spectrum-note + .sub'),
    by('researchAxisPicker').closest('label'),by('cardOneStudy'),by('cardOneResearchLink'),by('cnsResearch'),by('spectrumHiTOP'),
-   by('spectrumRGBMode'),by('hitopControls'),by('templates').closest('details')])move(node,science.content);
+   by('spectrumRGBMode'),by('templates').closest('details')])move(node,science.content);
+  const portrait=folding('調整此刻','mobileCoverEditor',q('.nordic-spectrum'));
+  portrait.details.classList.add('mobileCoverEditor');
+  const statement=document.createElement('p');
+  statement.className='mobileCoverTitle';statement.setAttribute('aria-hidden','true');
+  by('match').before(statement);
+  const updateTitle=()=>{
+   const content=by('match').textContent.replace(/^最接近\s*[：:]\s*/, '').replace(/\s*[（(]#\d+[）)]\s*$/, '');
+   statement.textContent=content.replace(/\s+·\s+/,'\n');
+  };
+  const titleObserver=new MutationObserver(updateTitle);
+  titleObserver.observe(by('match'),{childList:true,subtree:true,characterData:true});
+  updateTitle();restores.push(()=>{titleObserver.disconnect();statement.remove()});
+  move(by('axes'),portrait.content);
+  move(action,portrait.content);
+  const confirmation=document.createElement('p');
+  confirmation.id='mobileCoverSaved';confirmation.className='sub';
+  confirmation.setAttribute('role','status');
+  portrait.details.after(confirmation);
+  const savedStatus=new MutationObserver(()=>{if(portrait.details.open)confirmation.textContent=by('status').textContent});
+  savedStatus.observe(by('status'),{childList:true,subtree:true,characterData:true});
+  const copySave=()=>{confirmation.textContent=by('status').textContent};
+  by('saveMood').addEventListener('click',copySave);
+  restores.push(()=>{savedStatus.disconnect();by('saveMood').removeEventListener('click',copySave);confirmation.remove()});
+  const extra=folding('更多自評工具','mobileCoverMore',portrait.details);
+  extra.details.classList.add('mobile-cover-more');
+  for(const panel of [names.details,learning,science.details])move(panel,extra.content);
   const filters=folding('篩選與知識庫','mobileDrugFilters',by('drugRef').closest('label'));
   for(const node of [by('verifiedToggle').closest('.row'),by('indexedCount'),by('openKnowledge').closest('.row')])move(node,filters.content);
   // Keep both the primary picker and urgent warning visible; only supplementary references collapse.
@@ -2256,5 +2547,47 @@ function planJournalImport(state, backup){
  media.addEventListener('change',updateLayout);
  updateLayout();
 })();
+</script>
+<script>
+(() => {
+ 'use strict';
+ const by=id=>document.getElementById(id);
+ const buttons=[by('atlasSelf'),by('atlasHi')];
+ const views=[by('atlasSelfPage'),by('atlasHiPage')];
+ const status=by('atlasColorValue');
+ const knobs=['hitopR','hitopG','hitopB'].map(by);
+ const slices=[...document.querySelectorAll('.atlas-colors span')];
+ const key='mood-synth-hitop-rgb-v1';
+ const select=(i, focus=false)=>{
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  views.forEach((v,j)=>{v.hidden=i!==j});
+  if(focus){by('atlasHiTitle').focus({preventScroll:true})}
+ };
+ try {
+  const data=JSON.parse(localStorage.getItem(key)||'null');
+  if(Array.isArray(data)&&data.length===3&&data.every(x=>Number.isInteger(x)&&x>=0&&x<=100))knobs.forEach((n,i)=>{n.value=data[i];});
+ }catch{}
+ function color(save) {
+  const values=knobs.map(n=>Number(n.value));
+  const rgb=values.map(n=>Math.round(n*255/100));
+  status.textContent='RGB '+rgb.join(' · ');
+  const blended='rgb('+rgb.join(',')+')';
+  slices.forEach((slice,i)=>slice.style.setProperty('--atlas-slice',i===1?blended:'rgb('+rgb.map((x,k)=>x===rgb[k]&&k===(i===0?0:2)?x:Math.round(x*.55)).join(',')+')'));
+  if(save)try{localStorage.setItem(key,JSON.stringify(values))}catch{}
+ }
+ buttons.forEach((b,i)=>b.addEventListener('click',()=>select(i)));
+ by('cnsToHiTop').addEventListener('click',e=>{e.preventDefault();select(1,true);by('atlasHeader').scrollIntoView({block:'start'})});
+ by('atlasApply').addEventListener('click',()=>{
+  by('hitopMode').click();
+  const dock=document.querySelector('#mobileWayfinding [data-view="fusion"]');
+  if(matchMedia('(max-width:640px)').matches)dock.click();
+  else {by('realMixHeading').scrollIntoView({block:'start'});by('hitopMode').focus({preventScroll:true});}
+ });
+ knobs.forEach(n=>n.addEventListener('input',()=>color(true)));
+ // Repaint the fusion controls with restored preview values without selecting HiTOP.
+ knobs[0].dispatchEvent(new Event('input'));
+ select(0);
+})();
+
 </script>
 </html>
