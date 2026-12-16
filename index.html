@@ -33,8 +33,362 @@
 #tarotCombination:not(:empty),#realMixRgb:not(:empty){display:block}
 .tarot-reading{border:1px solid #957ebb;border-radius:12px;padding:.8rem;background:#211a2d;color:#f6edfc}
 .tarot-reading h4{margin:0;font-size:1.12rem}.tarot-reading dt{color:#f3d9ff;font-weight:700}.tarot-reading dd{margin:0 0 .7rem}
-</style><main><header><div class="eyebrow">LOCAL LAB / 0.31.2-preview · 情緒稀有度與自述影響</div><h1>情緒合成器</h1><p class="sub">把感受調成一種顏色。把同時發生的事留在時間線上。</p><p id="storage" class="sub" role="status"></p><div class="row quick-actions" aria-label="快速求助"><button id="quickHelp" type="button">我感到不適</button><a id="quickSitter" class="call-sitter" hidden>呼叫 sitter</a></div><p id="quickHelpStatus" role="status"></p><button id="undoQuickHelp" type="button" hidden>撤回剛才的標記</button></header>
-<div><section aria-labelledby="mix"><h2 id="mix">01 / 我的情緒光譜</h2><label>情緒卡名稱<select id="emotionCardName"><option value="">由三軸自動命名</option><option>悲傷</option><option>平靜</option><option>憤怒</option><option>害怕</option><option>喜悅</option><option>麻木</option><option>矛盾</option></select></label><div id="axes"></div><p class="sub">焦慮、控制感、喚醒度分別畫成 R、G、B。這是自評的配色，不是 HiTOP 臨床分數。</p><div id="color" class="swatch" aria-hidden="true"></div><p id="reading"></p><p id="match" aria-live="polite"></p><p id="spectrumRarity" class="deck-stars"></p><p class="sub">最近模板由三軸等權距離得出，不是診斷。色軸不能判定個人的 CNS 環路、受體訊號或神經連接變化。</p><details id="personalColorPanel"><summary>學習我的情緒顏色（僅此瀏覽器）</summary>
+
+/* v0.32 · Nordic restraint. Decorative colors are not mood or medical data. */
+:root {
+ --bg:#0d0e12; --card:#161821; --field:#101117; --line:#373944;
+ --ink:#f4efe5; --muted:#c1bcc2; --accent:#a9b1ff; --action:#414fb5;
+ --terra:#da7656; --periwinkle:#4f6aff; --navy:#071d82; --jade:#0ea47f;
+ --berry:#d91871; --cobalt:#0163e0; --violet:#6435e7; --indigo:#181c3f;
+ --cut:4px; --column-pad:clamp(16px,2.65vw,30px); --room:clamp(15px,3.3vw,38px);
+}
+html { color-scheme:dark; }
+body {
+ background:#000000; color:var(--ink);
+ font:400 16px/1.55 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+ overflow-wrap:anywhere;
+ -webkit-font-smoothing:antialiased;
+}
+main { width:min(100%,1100px);max-width:none; padding:var(--room); }
+main > header {
+ position:relative; isolation:isolate; overflow:hidden;
+ border:1px solid var(--line); border-radius:var(--cut);
+ background:var(--field); margin:0 0 clamp(16px,3.6vw,36px); padding:var(--column-pad);
+}
+header .eyebrow {
+ color:#bbc0ff; font-size:.69rem; font-weight:800; letter-spacing:.055em; 
+ line-height:1.45; text-transform:none;
+}
+h1 { font-size:clamp(2.32rem,5.9vw,4.7rem); letter-spacing:-.045em; line-height:.99; margin:.19em 0 .32em; font-weight:750; }
+header > p.sub { margin:.2rem 0; max-width:28em; }
+header > p#storage { margin-top:.5rem;font-size:.76rem; }
+h2 { font-weight:740;line-height:1.35;letter-spacing:-.01em; }
+h3,h4 { line-height:1.4; }
+.reference-field {
+ display:grid; grid-template-columns:1.15fr 1.5fr 1fr;
+ height:7px; margin:0 0 clamp(14px,2.4vw,28px);
+}
+.reference-field span:not(:nth-child(2)):not(:nth-child(3)):not(:nth-child(8)){display:none}
+.reference-field span:nth-child(2){background:var(--periwinkle)}
+.reference-field span:nth-child(3){background:var(--navy)}
+.reference-field span:nth-child(4){background:var(--jade)}
+.reference-field span:nth-child(5){background:var(--berry)}
+.reference-field span:nth-child(6){background:var(--cobalt)}
+.reference-field span:nth-child(7){background:var(--violet)}
+.reference-field span:nth-child(8){background:var(--indigo)}
+section {
+ --local-accent:var(--accent);
+ background:var(--card); border:1px solid var(--line); border-radius:var(--cut);
+ padding:var(--column-pad); margin-bottom:clamp(14px,2.8vw,28px);
+ min-width:0;
+}
+main>section>h2, main>div>section>h2 {
+ position:relative; margin:0 0 clamp(12px,2.1vw,22px);
+ border-bottom:1px solid var(--line); padding:0 0 .65em 13px; 
+}
+main>section>h2::before, main>div>section>h2::before {
+ content:""; position:absolute; height:.88em; width:5px; left:0; top:.21em;
+ background:var(--local-accent);
+}
+section[aria-labelledby="mix"] { --local-accent:#9aa6ff; border-top:4px solid var(--periwinkle); }
+#mechanismPuzzle { --local-accent:#c3b2f6; border-top:4px solid var(--violet); }
+#eventRecords { --local-accent:#e6a18c; border-top:4px solid var(--terra); }
+#timelineSection { --local-accent:#a8caff; border-top:4px solid var(--cobalt); }
+#referenceCurveSection {
+ --local-accent:#9cd4c2; border-top:4px solid var(--jade); background:#121c2d;
+}
+#referenceCurveSection #refOpen {
+ background:#122721; border:1px solid var(--jade); color:#ddf2ea;
+}
+#sourceReportsSection { --local-accent:#efa3bb; border-top:4px solid var(--berry); }
+#helpSettings { --local-accent:#efb393; border-top:4px solid var(--terra); }
+#specialCnsCard { --local-accent:#abb7ec; border-top:4px solid var(--navy); }
+#localDataSection { --local-accent:#b6b5c7; border-top:4px solid var(--indigo); }
+#realMixPanel { border-color:var(--line); margin-bottom:12px; border-radius:var(--cut); background:#101119; }
+.nordic-spectrum { display:grid; min-width:0; gap:14px; }
+.nordic-spectrum > * { min-width:0; }
+.nordic-controls > label:first-child { margin-top:0; }
+.nordic-controls p { margin-bottom:0; font-size:.84rem; }
+#axes {
+ border-top:1px solid var(--line); margin-top:12px; padding-top:5px;
+}
+#axes label {
+ margin:.24rem 0 .5rem; padding:0 2px 2px;
+ border-bottom:1px solid #323440;
+}
+#axes label > span { align-items:baseline; gap:8px; }
+#axes label:last-child { border:0; }
+#axes input { display:block; min-height:30px; margin:1px 0 0; }
+#axes output { color:#c8ccff; font-size:.87rem; }
+.nordic-readout {
+ min-width:0; border:1px solid #3f4a72; border-radius:var(--cut); background:#141b34;
+ padding:10px 11px 7px;
+}
+.nordic-readout .swatch {
+ height:clamp(66px,20vw,168px); min-height:0; margin:0 0 6px; border-radius:3px;
+ border-color:#ffffff4f;
+}
+#reading {
+ font-variant-numeric:tabular-nums; font-size:.79rem; color:#d0cbd0; line-height:1.4; margin:.34rem 0;
+}
+#match { font-size:.94rem; font-weight:670; margin:.3rem 0 .16rem; }
+#spectrumRarity { font-size:.76rem; margin:.15rem 0; min-height:0; }
+.sub,small { color:var(--muted); }
+a { color:#b8c4ff; text-underline-offset:.18em; }
+summary { color:var(--ink); font-weight:620; padding:.52em 0; touch-action:manipulation; }
+details { padding:.25rem 0; border-top:1px solid var(--line); margin:.6rem 0; min-width:0; }
+details .row { align-items:flex-end; }
+details details { padding-left:.7rem; }
+label { min-width:0; }
+input:not([type=range]), textarea, select {
+ min-height:44px; padding:9px 10px; background:var(--field); color:var(--ink);
+ border:1px solid #585967; border-radius:var(--cut); 
+}
+input[type=checkbox] { width:1.23rem; height:1.23rem; min-height:0; vertical-align:middle; margin-right:.4rem; accent-color:#9eabff; }
+input[type=color] { padding:4px; width:72px; min-height:44px; vertical-align:middle; }
+input[type=range] { accent-color:#a1adff; }
+button,.action {
+ min-height:44px; border-radius:var(--cut); border-color:#61626f; color:var(--ink);
+ background:#242631; padding:8px 12px; touch-action:manipulation;
+}
+button:not(:disabled):hover { border-color:#b2b5c5; background:#282b3c; }
+button[aria-pressed=true], #saveMood, #refOpen { background:var(--action); border-color:#8897ff; color:#fffdf6; }
+button[aria-pressed=true]:hover, #saveMood:hover, #refOpen:hover { background:#4d5bbd; }
+button:disabled { opacity:.64; cursor:default; }
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible {
+ outline:2px solid #fff5de; outline-offset:3px;
+}
+.tag { border-radius:4px; }
+.mechanism-tile { background:var(--field); border-color:var(--line); border-radius:var(--cut); }
+.puzzle-deck { gap:clamp(5px,1vw,12px); }
+.deck-card {
+ background:#181c30; border-radius:var(--cut); border:1px solid #666d89;
+}
+.deck-base { border-top:4px solid var(--periwinkle); }
+.deck-drug { background:#1d1827; border-top:4px solid var(--violet); }
+.deck-result { background:#181e2b; border-top:4px solid var(--jade); }
+.deck-card.foil { background:#222039; border-color:#c6b1f3; }
+.deck-card.foil .swatch { border-color:#d1bfff; }
+.deck-eyebrow { color:#e3dce7; font-size:.7rem; font-weight:700; }
+.deck-tier { color:#d9d4db; }
+.deck-card .swatch { border-radius:3px; }
+#tarotGlyph { background:#191925; border-radius:4px; text-shadow:none; }
+.tarot-reading { border-color:#8176a4; border-radius:var(--cut); background:#1c1929; color:var(--ink); }
+.tarot-reading dt { color:#d6c7f0; }
+svg { background:var(--field); border-radius:3px; }
+dialog {
+ max-width:min(92vw,640px); border:1px solid #9999a6; border-radius:var(--cut); 
+ background:var(--card); padding:clamp(14px,2.6vw,24px);
+}
+dialog::backdrop { background:#08080be6; }
+#refDialog, #helpPanel { border-radius:var(--cut); }
+#refFaces button { min-height:44px; min-width:44px; }
+.alert { background:#2b1d19; color:#ffe3ce; border-radius:var(--cut); border-color:#da9470; }
+.deck-boss { color:#fff0e8; background:#361f25; border-color:#e49ca0; }
+.deck-boss a { color:#ffe0d6; }
+#quickHelp, #help { background:#f0a78b; color:#211612; border-color:var(--terra); font-weight:750; }
+#quickHelp:not(:disabled):hover, #help:not(:disabled):hover { background:#f4bfa9; }
+.call-sitter { background:#f5ede2; color:#181820; border-color:#f5ede2; border-radius:var(--cut); }
+footer { padding:.75rem 0 0; border-top:1px solid var(--line); }
+@media(min-width:690px) {
+ .nordic-spectrum { grid-template-columns:minmax(0,1fr) minmax(0,1.22fr); gap:clamp(20px,4vw,42px); align-items:stretch; }
+ .nordic-readout { padding:15px; display:flex; flex-direction:column; }
+ .nordic-readout .swatch { flex:1 0 clamp(130px,18vw,205px); }
+ main > header { padding-right:clamp(110px,20vw,220px); }
+ .reference-field {
+  position:absolute; inset:0 0 0 auto; width:clamp(78px,13vw,145px); 
+  height:auto; margin:0; grid-template-columns:.82fr 1.48fr 1.12fr;
+ }
+}
+@media(max-width:580px) {
+ main { padding:12px 12px calc(83px + env(safe-area-inset-bottom,0px)); }
+ :root { --column-pad:14px; }
+ .quick-actions {
+  background:#111219; border-top:1px solid #616271;
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));
+ }
+ .quick-actions>* { flex-basis:0; min-width:0; }
+ header .eyebrow { margin:0; }
+ h1 { margin:.19em 0 .24em; }
+ .nordic-spectrum { gap:8px; }
+}
+@media(max-width:380px) {
+ .nordic-spectrum { gap:9px; }
+ #axes label { margin:.16rem 0 .34rem; }
+ #axes input { min-height:27px; }
+}
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; } }
+
+.nordic-spectrum-note { margin:.8rem 0 .35rem; font-size:.84rem; }
+
+/* Deliberate pairings: cobalt navigation, jade curves over navy, separate terracotta safety. */
+#realMixPanel { padding:clamp(11px,2vw,19px); }
+#realMixPanel #symbolDeckFamily { border-left:5px solid var(--violet); }
+#realMixPanel:has(#symbolDeckFamily option[value="tarot"]:checked) #symbolDeckFamily { border-left-color:var(--periwinkle); }
+#realMixPanel:has(#symbolDeckFamily option[value="citadel"]:checked) #symbolDeckFamily { border-left-color:var(--terra); }
+#realMixPanel:has(#symbolDeckFamily option[value="weather"]:checked) #symbolDeckFamily { border-left-color:var(--cobalt); }
+#realMixPanel:has(#symbolDeckFamily option[value="echo"]:checked) #symbolDeckFamily { border-left-color:var(--berry); }
+#refDialog { border-top:5px solid var(--jade); }
+#refDialog #refPlot { background:#121c2d; }
+#helpPanel { border-top:5px solid var(--terra); }
+
+/* Production work surfaces: brief inputs side-by-side, then one full-width fusion spread. */
+.nordic-fusion-inputs { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(10px,2.4vw,26px); }
+.nordic-fusion-inputs > article { min-width:0; }
+.nordic-fusion-inputs #puzzleSwatch { height:clamp(58px,8vw,105px); border-radius:3px; }
+.nordic-evidence { border-top:1px solid var(--line); margin-top:22px; padding-top:10px; min-width:0; }
+#mechanismPuzzle > #realMixPanel { margin-top:clamp(15px,2.5vw,27px)!important; }
+#realMixPanel .puzzle-deck { gap:clamp(5px,1.55vw,16px); }
+@media(min-width:760px) {
+ #realMixPanel .deck-card { padding:12px; }
+ #realMixPanel .deck-card .swatch { height:clamp(80px,10vw,126px); }
+ .nordic-fusion-inputs > .mechanism-tile { background:transparent; border:none; padding:4px 0; }
+ .nordic-fusion-inputs > .mechanism-tile:nth-child(2) { padding-left:clamp(10px,2vw,22px); border-left:1px solid var(--line); border-radius:0; }
+}
+@media(max-width:620px) { .nordic-fusion-inputs { grid-template-columns:1fr; } }
+/* Wayfinding and progressive disclosure: desktop remains the original spread. */
+#mobileWayfinding,#mobileSitterSetup,#refHelpMobile,#knowledgeHelpMobile { display:none; }
+@media(max-width:640px){
+ :root { --app-gutter:16px; --nav-size:50px; --safety-size:54px; }
+ main.has-mobile-views {
+  display:block; padding:0 var(--app-gutter) calc(124px + env(safe-area-inset-bottom,0px));
+ }
+ main.has-mobile-views[data-active-view=self] > [data-mood-view]:not([data-mood-view=self]),
+ main.has-mobile-views[data-active-view=fusion] > [data-mood-view]:not([data-mood-view=fusion]),
+ main.has-mobile-views[data-active-view=diary] > [data-mood-view]:not([data-mood-view=diary]) { display:none; }
+ .has-mobile-views > header {
+  overflow:visible; display:flex; align-items:center; gap:14px; min-height:62px; padding:8px 0;
+  margin:0 0 11px; border:0; border-bottom:1px solid #424350; border-radius:0; background:#000;
+ }
+ .has-mobile-views > header h1 { font-size:1.2rem; margin:0; line-height:1.2; order:1;letter-spacing:0; }
+ .has-mobile-views > header .eyebrow { order:2; margin-left:auto; color:#c0bed0;font-size:.63rem;font-weight:600; }
+ .has-mobile-views > header .sub { display:none; }
+ .has-mobile-views > header .reference-field { display:grid; position:absolute; left:0; right:0; bottom:-1px; height:3px; margin:0; }
+ .has-mobile-views > header #quickHelpStatus:not(:empty) {
+  position:absolute; bottom:-2px; left:0; transform:translateY(100%); z-index:4;
+  background:#242231; border:1px solid #777688; padding:6px; max-width:100%; font-size:.82rem;
+ }
+ .has-mobile-views > header #undoQuickHelp:not([hidden]) { position:absolute; right:0; top:62px; z-index:4; }
+ .has-mobile-views main, .has-mobile-views section, .has-mobile-views .mechanism-tile { min-width:0; }
+ .has-mobile-views > section, .has-mobile-views > div > section {
+  padding:0; margin:0 0 20px; border:none; background:none; border-radius:0; 
+ }
+ .has-mobile-views [data-mood-view] h2 { margin:0 0 10px; padding:0; border:0; font-size:1.45rem; line-height:1.22; }
+ .has-mobile-views [data-mood-view] h2::before { content:none; }
+ .has-mobile-views [data-mood-view] h2:focus { outline:none; }
+ .has-mobile-views .nordic-spectrum { gap:10px; }
+ .has-mobile-views .nordic-readout { grid-row:1; padding:0; border:0; background:transparent; }
+ .has-mobile-views .nordic-readout .swatch { border-radius:2px; border:0; height:clamp(132px,22vh,178px);margin:0 0 7px; }
+ .has-mobile-views #reading { font-size:.76rem; }
+ .has-mobile-views #match { margin:.2rem 0 0; font-size:.91rem; }
+ .has-mobile-views #spectrumRarity { margin:0; }
+ .has-mobile-views #axes { margin-top:3px; padding-top:5px; }
+ .has-mobile-views #axes label { margin:0; padding:4px 0 1px; }
+ .has-mobile-views #axes input { min-height:31px; }
+ .has-mobile-views #axes label:last-child { border-bottom:1px solid #3b3b48; }
+ .has-mobile-views .mobile-main-action { margin:6px 0 12px; }
+ .has-mobile-views #saveMood, .has-mobile-views #stamp { width:100%; justify-content:center; min-height:46px; }
+ .has-mobile-views .mobile-main-action .tag { display:none; }
+ .has-mobile-views .mobile-fold { padding:0; margin:0; border:0; border-top:1px solid #3b3b48; }
+ .has-mobile-views .mobile-fold > summary { padding:10px 0; min-height:44px; font-size:.9rem; }
+ .has-mobile-views .mobile-fold > div { padding:1px 0 12px; }
+ .has-mobile-views .mobile-fold #inMyWords { min-height:64px; }
+ .has-mobile-views .nordic-fusion-inputs { gap:9px; }
+ .has-mobile-views .nordic-fusion-inputs > .mechanism-tile { padding:0; border:0; background:none; }
+ .has-mobile-views .nordic-fusion-inputs > .mechanism-tile:first-child { display:grid; grid-template-columns:18px minmax(0,1fr); grid-auto-flow:row dense; gap:0 8px; border-bottom:1px solid #373947; padding-bottom:5px; }
+ .has-mobile-views .nordic-fusion-inputs h3 { font-size:.95rem; margin:.1em 0 .22em; }
+ .has-mobile-views .nordic-fusion-inputs > .mechanism-tile:first-child h3 { grid-column:2; }
+ .has-mobile-views .nordic-fusion-inputs #puzzleSwatch { grid-column:1; grid-row:1; width:16px; height:16px; border:0; margin:4px 0 0; }
+ .has-mobile-views .nordic-fusion-inputs #puzzleAxes, .has-mobile-views .nordic-fusion-inputs #puzzleWords { grid-column:2; margin:0; font-size:.76rem; color:var(--muted); }
+ .has-mobile-views #realMixPanel { padding:0; border:0; background:none; }
+ .has-mobile-views #realMixHeading { font-size:.95rem; margin:.2rem 0 .5rem; }
+ .has-mobile-views #realMixPanel .mobile-fold .grid { gap:2px; }
+ .has-mobile-views #realMixPanel #symbolDeckPicker { margin-top:.2rem; }
+ .has-mobile-views #realMixPanel .deck-legend { margin:.6rem 0 .3rem;font-size:.77rem; }
+ .has-mobile-views .deck-card .swatch { height:clamp(51px,14vw,85px); }
+ .has-mobile-views #timelineSection { margin-bottom:14px; }
+ .has-mobile-views #referenceCurveSection, .has-mobile-views #referenceCurveSection #refOpen { background:none; }
+ .has-mobile-views #referenceCurveSection { padding:10px 0 14px; border-top:1px solid var(--jade); }
+ .has-mobile-views #referenceCurveSection h2 { font-size:1rem; }
+ .has-mobile-views #referenceCurveSection p { font-size:.85rem; }
+ .has-mobile-views > .mobile-fold[data-mood-view=diary] > div > section { padding:8px 0; }
+ .has-mobile-views #mobileFold-sourceReportsSection { border-left:2px solid var(--berry); padding-left:10px; }
+ .has-mobile-views #mobileFold-eventRecords { border-left:2px solid var(--terra); padding-left:10px; }
+ .has-mobile-views #timelineSection { border-left:0; }
+ .has-mobile-views #timelineSection h2 { border-left:4px solid var(--cobalt); padding-left:8px; }
+ .has-mobile-views #mechanismPuzzle > h2 { border-left:4px solid var(--violet); padding-left:8px; }
+ .has-mobile-views .quick-actions {
+  position:fixed; z-index:6; bottom:calc(var(--nav-size) + env(safe-area-inset-bottom,0px)); 
+  left:0; right:0; height:var(--safety-size); padding:4px var(--app-gutter) 5px; 
+  background:#08090c; border-top:1px solid #454654; align-items:stretch;
+ }
+ .has-mobile-views .quick-actions > * { max-width:none; min-height:44px; border-radius:2px; }
+ .has-mobile-views #mobileWayfinding {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  position:fixed; left:0; right:0; bottom:0; z-index:7; height:calc(var(--nav-size) + env(safe-area-inset-bottom,0px));
+  padding:0 var(--app-gutter) env(safe-area-inset-bottom,0px); background:#0e1019; 
+ }
+ .has-mobile-views #mobileWayfinding button {
+  justify-content:center; border-radius:0; border:0; border-top:3px solid transparent; 
+  background:none; min-height:44px; color:#d5cfda; padding:4px 1px; font-size:.88rem;
+ }
+ .has-mobile-views #mobileWayfinding button[aria-current=page] {
+  border-top-color:var(--periwinkle); color:#fff8ed; background:#131a35; font-weight:740;
+ }
+ .has-mobile-views #mobileSitterSetup, .has-mobile-views #refHelpMobile, .has-mobile-views #knowledgeHelpMobile {
+  display:inline-flex; align-items:center; min-height:44px; margin:.15rem 0;
+ }
+ .has-mobile-views footer { padding:.55rem 0 0; font-size:.75rem; }
+}
+
+/* Editorial specimen + artist's book. Loaded after the navigation CSS. */
+.puzzle-deck{grid-template-columns:minmax(0,.76fr) minmax(0,1fr) minmax(0,1.54fr);gap:.65rem;align-items:stretch}
+.puzzle-deck .deck-card{min-width:0;border-radius:2px}
+.deck-drug{position:relative;background:#e9e4d8;color:#181c3f;border:1px solid #b7b09e;border-top:6px solid #181c3f;display:flex;flex-direction:column;padding:1rem}
+.deck-drug .deck-eyebrow,.deck-drug .deck-tier,.deck-drug .deck-stars {color:#272946}
+.deck-drug h4{font-size:clamp(1.18rem,3vw,1.8rem);line-height:1.2;margin:.46rem 0 .75rem;overflow-wrap:anywhere}
+.deck-drug .swatch{width:2.35rem;height:.86rem;min-height:0;border:1px solid #4e5260;margin:0;border-radius:1px}
+.drug-print-key{display:flex;align-items:center;gap:.52rem;margin-top:auto;padding-top:.7rem;border-top:1px solid #9d978d;color:#272946;font-size:.74rem}
+.deck-drug .deck-boss{color:#fff4eb;background:#341017;border:1px solid #da7656;border-left-width:4px;border-radius:0;margin:.55rem 0;padding:.55rem}
+.deck-drug .deck-boss a{color:#ffe0c8}.deck-drug .deck-warning{color:#62192e}
+.deck-result{--paper:#e9e4d8;--plate:#071d82;--mark:#0ea47f;--glint:#f4eadd;display:flex;flex-direction:column;position:relative;padding:.85rem;background:var(--paper);border:1px solid #b7b09e;border-top:6px solid var(--plate);color:#181c3f}
+.deck-result[data-plate="tarot"],.deck-result[data-plate="classic"]{--plate:#181c3f;--mark:#4f6aff}
+.deck-result[data-plate="weather"]{--plate:#071d82;--mark:#51c8a7}
+.deck-result[data-plate="echo"]{--plate:#22163b;--mark:#e7659f}
+.deck-result[data-plate="citadel"]{--plate:#181c3f;--mark:#da7656}
+.deck-result .deck-eyebrow,.deck-result .deck-tier,.deck-result .deck-stars,.deck-result small{color:#272946}
+.deck-result .foil-badge{display:none!important}
+.deck-result h4{font-family:Georgia,"Noto Serif CJK TC","Songti SC",serif;font-size:clamp(1.36rem,3.3vw,2rem);line-height:1.18;margin:.4rem 0 .55rem;overflow-wrap:anywhere}
+.deck-result .cover-art{background:var(--plate);width:100%;margin:.35rem 0 .8rem;aspect-ratio:2.1;display:block}
+.cover-art .plate{fill:var(--plate)}
+.cover-art .mark{fill:var(--mark);stroke:none}
+.cover-art .line{fill:none;stroke:var(--glint);stroke-width:2}
+.cover-art g{display:none}.deck-result[data-plate=tarot] .shape-tarot,.deck-result[data-plate=classic] .shape-tarot,.deck-result[data-plate=weather] .shape-weather,.deck-result[data-plate=echo] .shape-echo,.deck-result[data-plate=citadel] .shape-city,.deck-result[data-plate-id=citadel-01] .shape-ruin{display:block}.deck-result[data-plate-id=citadel-01] .shape-city{display:none}
+.deck-result:not([data-plate]) .cover-art{display:none}
+.deck-result .cover-color{display:flex;align-items:center;gap:.45rem;margin-top:.5rem;padding-top:.5rem;border-top:1px solid #aaa596;color:#272946;font-size:.73rem}
+.deck-result .tarot-art{min-height:0;width:1.2rem;height:1.2rem;border:1px solid #4e5260;border-radius:1px;margin:0}
+#tarotGlyph{display:none!important}
+#tarotReading {background:transparent;border:0;border-left:2px solid #4f6aff;padding:.1rem 0 .1rem .95rem;border-radius:0}
+@media(max-width:640px){
+ .puzzle-deck{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:.65rem}
+ .puzzle-deck .deck-card{padding:.8rem}
+ .deck-result{grid-column:1/-1}
+ .deck-result .cover-art{aspect-ratio:2.45}
+}
+.puzzle-deck .deck-card.deck-drug,.puzzle-deck .deck-card.deck-result,.puzzle-deck .deck-card.deck-result.foil{background:#e9e4d8;color:#181c3f}
+.puzzle-deck .deck-card.deck-result.foil{border-color:#b7b09e;border-top-color:var(--plate)}
+#realMixPanel #realMixInk{width:2.35rem;height:.86rem;min-height:0}
+#realMixPanel #realMixThird{width:1.2rem;height:1.2rem;min-height:0;outline:none}
+.puzzle-deck .deck-drug .deck-stars,.puzzle-deck .deck-result .deck-stars{color:#272946}
+.puzzle-deck .deck-drug .deck-boss small{color:#fff4eb}
+.deck-result .foil-badge:not([hidden]){display:inline-block!important;color:#272946;background:transparent;border:0;border-radius:0;padding:0;font-size:.74rem;align-self:flex-start}
+</style><main><header><div class="reference-field" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="eyebrow">版本 0.32.2 · 試閱</div><h1>情緒合成器</h1><p class="sub">把感受調成一種顏色。把同時發生的事留在時間線上。</p><p id="storage" class="sub" role="status"></p><div class="row quick-actions" aria-label="快速求助"><button id="quickHelp" type="button">我感到不適</button><a id="quickSitter" class="call-sitter" hidden>呼叫 sitter</a></div><p id="quickHelpStatus" role="status"></p><button id="undoQuickHelp" type="button" hidden>撤回剛才的標記</button></header>
+<nav id="mobileWayfinding" aria-label="主要視圖">
+<button type="button" data-view="self" aria-current="page">自評</button>
+<button type="button" data-view="fusion">融合</button>
+<button type="button" data-view="diary">日記</button>
+</nav>
+<div id="viewSelf"><section aria-labelledby="mix"><h2 id="mix">01 / 我的情緒光譜</h2><div class="nordic-spectrum"><div class="nordic-controls"><label>情緒卡名稱<select id="emotionCardName"><option value="">由三軸自動命名</option><option>悲傷</option><option>平靜</option><option>憤怒</option><option>害怕</option><option>喜悅</option><option>麻木</option><option>矛盾</option></select></label><div id="axes"></div></div><div class="nordic-readout"><div id="color" class="swatch" aria-hidden="true"></div><p id="reading"></p><p id="match" aria-live="polite"></p><p id="spectrumRarity" class="deck-stars"></p></div></div><p class="sub nordic-spectrum-note">焦慮、控制感、喚醒度分別畫成 R、G、B。這是自評的配色，不是 HiTOP 臨床分數。</p><p class="sub">最近模板由三軸等權距離得出，不是診斷。色軸不能判定個人的 CNS 環路、受體訊號或神經連接變化。</p><details id="personalColorPanel"><summary>學習我的情緒顏色（僅此瀏覽器）</summary>
 <p class="sub">選擇上方的情緒卡名稱或使用最接近的模板，調好三軸，再挑一個你想用的顏色。相近的自評會參考你標過的樣本。顏色和稀有度分開擬合；稀有度不代表嚴重度或普遍頻率。這不是對情緒、藥物或身體狀態的預測。</p>
 <div class="row"><label><input type="checkbox" id="personalColorEnabled" checked> 使用個人配色與標過的情緒稀有度</label></div>
 <div class="row"><label>此刻想用的顏色 <input id="personalColorInput" type="color" value="#8d79b4"></label><label>我給這個情緒的稀有度（可選） <select id="personalColorStars"><option value="">不評星</option><option value="1">1 · 普通</option><option value="2">2 · 少見</option><option value="3">3 · 稀有</option><option value="4">4 · 超稀有</option><option value="5">5 · 特殊</option></select></label><button id="personalColorAdd" type="button">記下這個樣本</button></div>
@@ -61,12 +415,12 @@
 <details><summary>查看模板與座標</summary><ol id="templates"></ol></details></section>
 </div>
 <section id="mechanismPuzzle"><h2>02 / 拼圖融合</h2><p class="sub">原始感受 ＋ 真實藥物卡 → 第三張卡。深度與場景拍數決定視覺融合的程度。</p>
-<div class="grid"><article class="mechanism-tile"><h3>1 · 我現在的感受</h3><p id="puzzleAxes"></p>
+<div class="grid nordic-fusion-inputs"><article class="mechanism-tile"><h3>1 · 我現在的感受</h3><p id="puzzleAxes"></p>
 <div id="puzzleSwatch" class="swatch" aria-hidden="true"></div><p id="puzzleWords"></p></article>
 <article class="mechanism-tile"><h3>2 · 藥物卡</h3><label>搜尋成分或商品名<input id="drugSearch" type="search" maxlength="110" autocomplete="off" aria-describedby="drugSearchCount" placeholder="例如：舍曲林、Zoloft、ibuprofen"></label><div class="row"><button type="button" id="verifiedToggle" aria-pressed="false">只看人工核對</button><button type="button" id="cnsOnly" aria-pressed="false">中樞神經／精神科</button>
  <button type="button" id="indexedOnly" aria-pressed="false">只看有 FDA 索引</button> <button type="button" id="clearDrugFilters">清除篩選</button></div>
  <p id="indexedCount" class="sub"></p><div class="row"><span id="verifiedCount" class="sub"></span><button type="button" id="openKnowledge" aria-haspopup="dialog">查藥物知識庫</button></div><p id="drugSearchCount" class="sub" aria-live="polite"></p><label>選擇藥物卡<select id="drugRef"></select></label><button id="showMoreDrugs" type="button" hidden>顯示更多藥卡</button>
-<p id="cardTwoStudy" class="sub" hidden></p><a id="cardTwoResearchLink" target="_blank" rel="noopener noreferrer" hidden>看這款藥的靶點研究</a><section id="realMixPanel" aria-labelledby="realMixHeading" style="margin-top:12px">
+<p id="cardTwoStudy" class="sub" hidden></p><a id="cardTwoResearchLink" target="_blank" rel="noopener noreferrer" hidden>看這款藥的靶點研究</a></article></div><section id="realMixPanel" aria-labelledby="realMixHeading" style="margin-top:12px">
  <h4 id="realMixHeading">設置融合</h4>
  <div class="row" role="group" aria-label="選擇拼圖底色模式">
   <button id="bodyMode" type="button" aria-pressed="true">身體感受 RGB</button>
@@ -83,8 +437,15 @@
  <p class="sub deck-legend">情緒星預設按圖鑑，有標記時可用本機擬合。融合卡有本人事後記錄時另列影響星，只表示自述變化的強度；無紀錄時沿用象徵星。怪物卡的收藏星只看本目錄的商品名數量，不代表臨床少見、藥效或安全。六星危險 Boss 是原始標籤警示，不是收藏等級。研究頻率另列。</p>
  <div class="puzzle-deck">
   <article class="deck-card deck-base"><div class="deck-eyebrow">01 / 玩家主題卡</div><div class="deck-stars" id="deckMoodStars"></div><small class="deck-tier" id="deckMoodTier"></small><div id="realMixBody" class="swatch" aria-hidden="true"></div><h4 id="bodyColorName">身體感受（未選）</h4></article>
-  <article class="deck-card deck-drug"><div class="deck-eyebrow">02 / 怪物卡</div><div id="deckBoss" class="deck-boss" hidden><strong>⚠ 六星危險 Boss</strong><small id="deckBossText"></small><a id="deckBossSource" target="_blank" rel="noopener noreferrer">原始警示</a></div><div class="deck-stars" id="deckDrugStars" hidden></div><small class="deck-tier" id="deckDrugTier" hidden></small><div id="realMixInk" class="swatch" aria-hidden="true"></div><h4 id="mixInkName">尚未選擇藥物卡</h4><p class="deck-warning" id="deckDrugWarning" hidden></p></article>
-  <article class="deck-card deck-result"><div class="deck-eyebrow">03 / 融合牌</div><span id="deckFoilName" class="foil-badge" hidden></span><div class="deck-stars" id="deckFusionStars" hidden></div><small class="deck-tier" id="deckFusionTier" hidden></small><div id="realMixThird" class="swatch tarot-art" aria-hidden="true"><span id="tarotGlyph"></span></div><h4 id="deckFusionTitle">尚未融合</h4><small id="tarotCombination"></small><small id="realMixRgb"></small></article>
+  <article class="deck-card deck-drug"><div class="deck-eyebrow">02 / 怪物卡</div><h4 id="mixInkName">尚未選擇藥物卡</h4><div id="deckBoss" class="deck-boss" hidden><strong>⚠ 六星危險 Boss</strong><small id="deckBossText"></small><a id="deckBossSource" target="_blank" rel="noopener noreferrer">原始警示</a></div><div class="deck-stars" id="deckDrugStars" hidden></div><small class="deck-tier" id="deckDrugTier" hidden></small><p class="deck-warning" id="deckDrugWarning" hidden></p><div class="drug-print-key"><div id="realMixInk" class="swatch" aria-hidden="true"></div><span>目錄識別色</span></div></article>
+  <article class="deck-card deck-result"><div class="deck-eyebrow">03 / 融合牌</div><h4 id="deckFusionTitle">尚未融合</h4><svg class="cover-art" viewBox="0 0 344 154" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+ <g class="shape-tarot"><path class="line" d="M99 104V77a73 73 0 0 1 146 0v27M119 104V77a53 53 0 1 1 106 0v27M85 105h174"/><circle class="mark" cx="172" cy="63" r="20"/></g>
+ <g class="shape-city"><path class="mark" d="M48 122V82h23V54h28v28h27V57h28V31h36v26h28v25h27V54h28v28h23v40Z"/><path class="line" d="M40 125h264M155 125v-22a17 17 0 0 1 34 0v22"/></g>
+ <g class="shape-ruin"><path class="line" d="M38 126H306M52 123V47h23v14h18V47h24v76M227 123V47h24v14h18V47h23v76M117 84h24m62 0h24"/><path class="mark" d="M140 124V91l24-19-5 33zm63 0-25-10 25-28zM168 74l29 2-22 11-15 20zm6 41 12 9h-31z"/><path class="line" d="M151 56h44"/></g>
+ <g class="shape-weather"><path class="line" d="M31 66c48-41 79-40 121-9s83 39 161-9M31 88c48-41 79-40 121-9s83 39 161-9M31 110c48-41 79-40 121-9s83 39 161-9"/><path class="mark" d="M218 37h54l-27 27z"/></g>
+ <g class="shape-echo"><path class="line" d="M66 30v94m24-81v68m24-54v40m24-29v18m68-18v18m24-29v40m24-54v68m24-81v94"/><path class="mark" d="M157 66h30v22h-30z"/></g>
+</svg>
+<span id="deckFoilName" class="foil-badge" hidden></span><div class="deck-stars" id="deckFusionStars" hidden></div><small class="deck-tier" id="deckFusionTier" hidden></small><small id="tarotCombination"></small><div class="cover-color"><div id="realMixThird" class="swatch tarot-art" aria-hidden="true"><span id="tarotGlyph"></span></div><small id="realMixRgb"></small></div></article>
  </div>
  <label id="symbolDeckPicker">融合牌組<select id="symbolDeckFamily">
  <option value="all">混合：全部牌組</option><option value="tarot">塔羅</option><option value="citadel">聖城</option><option value="weather">氣象</option><option value="echo">回聲</option><option value="classic">經典八張塔羅</option>
@@ -127,7 +488,7 @@
  </div>
  <button id="resetRealMix" type="button">撤回融合（深度歸零）</button>
 </section>
-<p class="sub">內建 1578 條美國 FDA 橙皮書單方成分條目（2026-12-11）。按名稱搜尋，不按過量頻率排名。成分與鹽型按原資料區分。 <a href="https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files" target="_blank" rel="noopener noreferrer">查目錄來源（需網路）</a></p><div id="realDrugTile" hidden><div id="realDrugSwatch" class="swatch" aria-hidden="true"></div><small id="realDrugTileName"></small><p class="sub">識別色，不代表劑量、反應強度或風險。</p></div><button id="goRecord" hidden>記錄這款藥的已服事件</button>
+<div class="nordic-evidence" aria-label="藥物資料與記錄"><p class="sub">內建 1578 條美國 FDA 橙皮書單方成分條目（2026-12-11）。按名稱搜尋，不按過量頻率排名。成分與鹽型按原資料區分。 <a href="https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files" target="_blank" rel="noopener noreferrer">查目錄來源（需網路）</a></p><div id="realDrugTile" hidden><div id="realDrugSwatch" class="swatch" aria-hidden="true"></div><small id="realDrugTileName"></small><p class="sub">識別色，不代表劑量、反應強度或風險。</p></div><button id="goRecord" hidden>記錄這款藥的已服事件</button>
 <div id="drugDetail" role="status" aria-live="polite"><p id="drugMechanism"></p><p id="drugWarning"></p></div><p class="sub" id="drugLimit"></p><a id="drugPrimary" target="_blank" rel="noopener noreferrer" hidden>查參考製劑原始標籤（需網路）</a><section id="indexedLabelBox" hidden aria-labelledby="indexedLabelTitle">
  <h4 id="indexedLabelTitle">原始標籤索引</h4>
  <p id="indexedLabelStatus" class="sub"></p>
@@ -148,7 +509,7 @@
 
 <details id="cohortBox" open><summary>研究中觀察到的不良反應</summary><p id="cohortContext"></p><ul id="cohortRows"></ul><p id="cohortScope" class="sub"></p></details>
 <details id="historyBox"><summary>回看我的既往記錄</summary><p class="sub">只比對這個藥名或已知別名。過往耐受或症狀不改變右側的研究資料、警示或求助入口。</p><p id="historyBaseline"></p><p id="historyState" role="status"></p><ul id="historyRows"></ul><a href="#eventRecords">前往編輯事件與基線</a></details>
-</article></div>
+</div>
 <p id="alert" class="alert" role="status" aria-live="polite" hidden>你曾將這組拼圖標記為不適。這是你的記錄，不是風險評級。</p><button type="button" id="mechanismHelp">我感到不適</button>
 </section>
 <section id="avoidInputCard" aria-labelledby="avoidTitle">
@@ -183,24 +544,24 @@
  <p class="sub">先選想查的情緒軸，再比對藥物研究量了甚麼。兩個來源即使談到同一主題，也不等於解釋你現在的感受。</p>
 </section>
 <section id="eventRecords"><h2>03 / 事件與歷史基線</h2><form id="medForm"><div class="grid"><label>用藥或事件名稱<input name="name" maxlength="100" required placeholder="照實記錄"></label><label>已發生時間<input name="at" type="datetime-local" required></label></div><div class="grid"><label>已服量（可留空）<input name="amount" inputmode="decimal" maxlength="18" placeholder="原樣記錄"></label><label>單位<select name="dunit"><option value="">未填</option><option>mg</option><option>µg</option><option>g</option><option>mL</option><option>片</option><option>噴</option></select></label></div><label>途徑、事後反應或其他補充（可留空）<input name="detail" maxlength="240" placeholder="原樣保存，不參與計算"></label><button>保存事件</button></form><label>個人基線（自述）<textarea id="baseline" maxlength="3000" placeholder="記下曾觀察到的反應、背景或下次覆診想討論的問題"></textarea></label><button id="saveBase">保存基線</button><p class="sub">過去的耐受或症狀不能用來排除現在的中毒。這裡不作安全閾值或風險分級。</p></section>
-<section><h2>04 / 時間線與表情</h2><div class="row" id="faces" aria-label="選擇記錄用表情"></div><label>過去 24 小時 · 選時間並標記<input id="when" type="range" min="0" max="1440" value="1440"></label><p id="selection"></p><button id="stamp">在選定時間記錄</button><p class="sub">曲線連接「喚醒度」日誌點，不是 PK/PD；可點圖上任一處選取時間。</p><svg id="plot" viewBox="0 0 640 150" role="img" aria-label="過去 24 小時自評喚醒度"></svg><details open><summary>歷史記錄（可逐條撤回）</summary><ol id="log"></ol></details></section>
-<section><h2>參考曲線與註記</h2><p class="sub">在小視窗看曲線、選取時間點，再直接選 emoji。</p><button id="refOpen" type="button" aria-haspopup="dialog">開啟曲線小視窗</button></section>
-<dialog id="knowledgeDialog" aria-labelledby="knowledgeTitle"><div class="row" style="justify-content:space-between"><h2 id="knowledgeTitle">藥物知識庫</h2><button id="closeKnowledge" type="button" autofocus>關閉</button></div>
+<section id="timelineSection"><h2>04 / 時間線與表情</h2><div class="row" id="faces" aria-label="選擇記錄用表情"></div><label>過去 24 小時 · 選時間並標記<input id="when" type="range" min="0" max="1440" value="1440"></label><p id="selection"></p><button id="stamp">在選定時間記錄</button><p class="sub">曲線連接「喚醒度」日誌點，不是 PK/PD；可點圖上任一處選取時間。</p><svg id="plot" viewBox="0 0 640 150" role="img" aria-label="過去 24 小時自評喚醒度"></svg><details open><summary>歷史記錄（可逐條撤回）</summary><ol id="log"></ol></details></section>
+<section id="referenceCurveSection"><h2>參考曲線與註記</h2><p class="sub">在小視窗看曲線、選取時間點，再直接選 emoji。</p><button id="refOpen" type="button" aria-haspopup="dialog">開啟曲線小視窗</button></section>
+<dialog id="knowledgeDialog" aria-labelledby="knowledgeTitle"><div class="row" style="justify-content:space-between"><h2 id="knowledgeTitle">藥物知識庫</h2><button id="closeKnowledge" type="button" autofocus>關閉</button><button id="knowledgeHelpMobile" type="button">我感到不適</button></div>
 <p id="knowledgeCoverage" class="sub"></p><label>成分或商品名<input id="knowledgeSearch" type="search" maxlength="100"></label>
 <label>證據層級<select id="knowledgeFilter"><option value="all">全部</option><option value="review">有人手核對的內容</option><option value="index">有官方原始連結</option><option value="missing">沒有確切官方索引</option></select></label>
 <p id="knowledgeStatus" role="status"></p><ol id="knowledgeResults"></ol><button id="moreKnowledge" type="button">再顯示 20 項</button></dialog>
-<dialog id="refDialog" aria-labelledby="refDialogTitle"><div class="row" style="justify-content:space-between"><h2 id="refDialogTitle">曲線日記</h2><button id="refClose" type="button" autofocus>關閉</button></div><p class="sub">預設曲線是無量綱的一房室合成示例，無實際藥量或給藥時程。匯入研究點後僅呈現原有區間；不預測個人濃度、效果或用藥時機。</p><div class="row"><button id="refDemo">Kaffee 合成示例</button>
+<dialog id="refDialog" aria-labelledby="refDialogTitle"><div class="row" style="justify-content:space-between"><h2 id="refDialogTitle">曲線日記</h2><button id="refClose" type="button" autofocus>關閉</button><button id="refHelpMobile" type="button">我感到不適</button></div><p class="sub">預設曲線是無量綱的一房室合成示例，無實際藥量或給藥時程。匯入研究點後僅呈現原有區間；不預測個人濃度、效果或用藥時機。</p><div class="row"><button id="refDemo">Kaffee 合成示例</button>
 <label>吸收／消除曲線型<select id="pkProfile"><option value="fast">吸收相對較快</option><option value="matched">兩率相等</option><option value="slow">吸收相對較慢</option></select></label>
 <details id="tradeoffPanel"><summary>Kaffee 取捨實驗：峰值與曲線面積</summary><p class="sub">峰值與面積的權重可調。比較同一批無量綱教學曲線；非支配解代表一項誤差再降低，就得接受另一項變差。不連動任何真藥、情緒卡或風險。</p><label>峰值的權重 <input type="range" min="0" max="100" value="50" id="pkWeight"></label><button type="button" id="applyTradeoff">畫出目前權重的曲線</button><p id="tradeoffReadout" role="status"></p><p><a id="tradeoffSource" target="_blank" rel="noopener noreferrer">Kaffee 原碼：相對誤差與網格搜尋</a></p></details>
 <p id="pdLegend" class="sub">紫色：相對中央量；橙色虛線：教學飽和響應，與濃度共用 0–1 相對量尺度，不代表臨床效果。</p><label>匯入參考曲線 JSON <input type="file" id="refFile" accept=".json,application/json"></label></div><p><strong id="refName"></strong> · <a id="refSource" target="_blank" rel="noopener noreferrer"></a></p><svg id="refPlot" viewBox="0 0 640 150" role="img" aria-label="參考曲線、已選點和表情記號" style="cursor:crosshair"></svg><label>選擇曲線取樣點（鍵盤方向鍵亦可） <input type="range" min="0" max="100" value="0" id="refRange"></label><p id="refSelected" aria-live="polite"></p><p id="refSummary"></p><p>點圖選擇現有取樣點，再按表情即可留下當下自述。記錄時間和曲線相對時間分開保存。</p><div id="refFaces" class="row" role="group" aria-label="曲線註記表情"></div>
 <p id="refStatus" role="status"></p><h3>這條曲線的近期標記</h3><ol id="refDiary"></ol><p class="sub">顯示最近 24 筆；其餘可在時間線查看和撤回。</p></dialog>
-<section><h2>自述來源</h2><form id="redditRefForm"><label>Reddit 來源連結<input name="url" type="url" required placeholder="https://www.reddit.com/…"></label><label>這條自述的標籤<select name="tag"><option>不適</option><option>焦慮</option><option>平靜</option><option>嗜睡</option><option>困惑</option><option>注意力變化</option></select></label><button>加入參考連結</button></form><p>PsychonautWiki 與 Reddit 自述分開標記。只讀取你匯入的來源連結與感受標籤；不匯入帖子全文或劑量，不用來預測你的感受。</p><label>匯入整理過的來源 JSON <input type="file" id="sourceFile" accept=".json,application/json"></label><p id="sourceState" role="status">尚無資料。</p><ol id="sourceList"></ol></section>
+<section id="sourceReportsSection"><h2>自述來源</h2><form id="redditRefForm"><label>Reddit 來源連結<input name="url" type="url" required placeholder="https://www.reddit.com/…"></label><label>這條自述的標籤<select name="tag"><option>不適</option><option>焦慮</option><option>平靜</option><option>嗜睡</option><option>困惑</option><option>注意力變化</option></select></label><button>加入參考連結</button></form><p>PsychonautWiki 與 Reddit 自述分開標記。只讀取你匯入的來源連結與感受標籤；不匯入帖子全文或劑量，不用來預測你的感受。</p><label>匯入整理過的來源 JSON <input type="file" id="sourceFile" accept=".json,application/json"></label><p id="sourceState" role="status">尚無資料。</p><ol id="sourceList"></ol></section>
 <section class="help" id="helpSettings"><h2>05 / 我感到不適</h2><p class="sub" id="sitterSetup">保存 sitter 電話後，會出現獨立的「呼叫 sitter」。沒有設定也可純記錄。</p>
 <label>sitter 稱呼（可留空）<input id="sitterName" maxlength="40" autocomplete="off"></label>
 <label>sitter 電話（可留空）<input id="phone" type="tel" maxlength="40" autocomplete="off" placeholder="手機號碼，可加國碼"></label>
 <label>預寫給 sitter 的訊息（可留空）<textarea id="draft" maxlength="3000" placeholder="訊息由你自己寫。"></textarea></label>
 <div class="row"><button id="saveHelp" type="button">保存 sitter 設定</button><button id="help" type="button">我感到不適</button></div><p id="sitterSaveStatus" role="status"></p></section>
-<dialog id="helpPanel" aria-labelledby="helpTitle"><h2 id="helpTitle">我感到不適</h2><p id="acknowledge">你剛才說你感到不適。我看到了。你不需要先解釋原因。</p><p id="shownWords" hidden></p><p id="shownAxes"></p>
+<dialog id="helpPanel" aria-labelledby="helpTitle"><h2 id="helpTitle">我感到不適</h2><a id="mobileSitterSetup" href="#helpSettings">設定 sitter</a><p id="acknowledge">你剛才說你感到不適。我看到了。你不需要先解釋原因。</p><p id="shownWords" hidden></p><p id="shownAxes"></p>
 <p id="helpFlagText">已標記目前色片組合。沒有發出訊息，也沒有自動打電話。</p>
 <div class="row"><a id="modalSitter" class="call-sitter" hidden>呼叫 sitter</a><button id="closeHelp" type="button" autofocus>僅保存並關閉</button><button id="noise" type="button" aria-pressed="false">播放白噪音</button><button id="undoHelp" type="button">撤回這次標記</button></div>
 <p id="helpContactHint" class="sub"></p>
@@ -209,7 +570,7 @@
 <p class="sub">若簡訊沒有帶入文字，可先複製、開啟簡訊後再貼上。發送由你在裝置上確認。</p>
 <label id="manualCopy" hidden>手動選取草稿<textarea id="manualDraft" readonly></textarea></label></details><p id="helpStatus" role="status"></p>
 <details class="help-turn"><summary>緊急支援（不會自動撥號）</summary><p>如果可能用藥過量、呼吸困難、無法保持清醒，或此刻可能傷害自己：在英國可撥 <a href="tel:999">999</a>。<a href="https://www.nhs.uk/conditions/poisoning/" rel="noopener noreferrer" target="_blank">NHS 中毒資訊</a>；在其他地區使用當地緊急電話。</p></details></dialog>
-<section><h2>06 / 本機資料</h2><p>本頁無 API、外部資源或遙測。記錄保存在目前的瀏覽器；不是加密保險箱。共用裝置上的其他使用者可能看得到。</p><div class="row"><button id="export">匯出日誌備份</button><button id="clear">清除本機記錄</button></div>
+<section id="localDataSection"><h2>06 / 本機資料</h2><p>本頁無 API、外部資源或遙測。記錄保存在目前的瀏覽器；不是加密保險箱。共用裝置上的其他使用者可能看得到。</p><div class="row"><button id="export">匯出日誌備份</button><button id="clear">清除本機記錄</button></div>
 <p class="sub">備份含日誌和基線自述，不含聯絡電話或求助草稿。備份未加密。換檔前可先用舊版匯出，再在這裡匯入。</p>
 <label>匯入日誌備份<input id="journalFile" type="file" accept=".json,application/json"></label>
 <div id="journalPreview" hidden><p id="journalPreviewText"></p><button id="applyJournal" type="button">合併到本機日誌</button> <button id="cancelJournal" type="button">取消</button></div>
@@ -1401,6 +1762,10 @@ function renderTarot(active,v,named,baseName,rec){
   [newer.whyUnfallen,newer.whyDestruction].filter(Boolean).join(' ')||newer.meaning||newer.subhead,
   newer.image||newer.reading,newer.question
  ]:['','','','','','']);
+ const cover=art.closest('.deck-result');
+ const family=old?'classic':newer?.family;
+ if(family) cover.dataset.plate=family;else delete cover.dataset.plate;
+ if(newer?.id) cover.dataset.plateId=newer.id;else delete cover.dataset.plateId;
  $('tarotGlyph').textContent=glyph;
  $('tarotCombination').textContent=active?baseName+' ＋ '+rec.name:'';
  $('tarotReadingTitle').textContent=active?number+' · '+name:'';
@@ -1739,4 +2104,157 @@ function planJournalImport(state, backup){
  };
 })();
 
-</script></html>
+</script>
+<script>
+/* UI-only navigation and layout enhancement. No storage, model, or journal code here. */
+(() => {
+ 'use strict';
+ const q=s=>document.querySelector(s), by=id=>document.getElementById(id);
+ const page=q('main'), nav=by('mobileWayfinding');
+ const media=matchMedia('(max-width:640px)');
+ const groups={self:['viewSelf'],fusion:['mechanismPuzzle','avoidInputCard','specialCnsCard'],
+  diary:['timelineSection','referenceCurveSection','eventRecords','sourceReportsSection','helpSettings','localDataSection']};
+ for(const [key,ids] of Object.entries(groups)) {
+  for(const id of ids)by(id)?.setAttribute('data-mood-view',key);
+  nav.querySelector('[data-view="'+key+'"]').setAttribute('aria-controls',ids.join(' '));
+ }
+ let restores=[], active='self';
+ const scrollFor=new Map();
+ const keyFromHash=()=>{const x=location.hash.slice(1).match(/^view-(self|fusion|diary)$/);return x?.[1]};
+ const previousScrollRestoration=history.scrollRestoration;
+ function remember(node) {
+  const a=document.createComment('layout');
+  node.before(a);
+  restores.push(()=>{a.before(node);a.remove()});
+ }
+ function move(node,to) {
+  if(!node)return;
+  remember(node);to.append(node);
+ }
+ function folding(summary,id,near,view='') {
+  const details=document.createElement('details'), caption=document.createElement('summary'), content=document.createElement('div');
+  details.className='mobile-fold';details.id=id;caption.textContent=summary;
+  if(view)details.dataset.moodView=view;
+  details.append(caption,content);near.after(details);
+  restores.push(()=>details.remove());
+  return {details,content};
+ }
+ function foldSection(id,title) {
+  const section=by(id), view=section.dataset.moodView;
+  const {details,content}=folding(title,'mobileFold-'+id,section,view);
+  move(section,content);
+  return details;
+ }
+ function changeView(key,{focus=false,scroll=false}={}) {
+  if(!Object.hasOwn(groups,key))return;
+  active=key;page.dataset.activeView=key;
+  for(const button of nav.querySelectorAll('button[data-view]')){
+   if(button.dataset.view===key)button.setAttribute('aria-current','page');
+   else button.removeAttribute('aria-current');
+  }
+  if(scroll)window.scrollTo(0,0);
+  if(focus) {
+   const head=by(groups[key][0])?.querySelector('h2');
+   if(head){head.setAttribute('tabindex','-1');head.focus({preventScroll:true});}
+  }
+ }
+ function targetView(t) {
+  const group=t?.closest('[data-mood-view]');
+  if(group?.dataset.moodView)changeView(group.dataset.moodView);
+  for(let a=t?.parentElement;a&&a!==page;a=a.parentElement)if(a.tagName==='DETAILS')a.open=true;
+ }
+ function compact() {
+  const self=by('viewSelf'), c=self.querySelector('section'), action=by('saveMood').closest('.row');
+  action.classList.add('mobile-main-action'); 
+  restores.push(()=>action.classList.remove('mobile-main-action'));
+  const names=folding('命名與備註','mobileMoodNames',action);
+  for(const id of ['emotionCardName','inMyWords'])move(by(id).closest('label'),names.content);
+  const learning=by('personalColorPanel');
+  remember(learning);names.details.after(learning);learning.classList.add('mobile-fold');
+  restores.push(()=>learning.classList.remove('mobile-fold'));
+  const science=folding('研究、色軸與 HiTOP','mobileMoodResearch',learning);
+  for(const node of [q('.nordic-spectrum-note'), c.querySelector('.nordic-spectrum-note + .sub'),
+   by('researchAxisPicker').closest('label'),by('cardOneStudy'),by('cardOneResearchLink'),by('cnsResearch'),by('spectrumHiTOP'),
+   by('spectrumRGBMode'),by('hitopControls'),by('templates').closest('details')])move(node,science.content);
+  const filters=folding('篩選與知識庫','mobileDrugFilters',by('drugRef').closest('label'));
+  for(const node of [by('verifiedToggle').closest('.row'),by('indexedCount'),by('openKnowledge').closest('.row')])move(node,filters.content);
+  // Keep both the primary picker and urgent warning visible; only supplementary references collapse.
+  const mix=by('realMixPanel'), lastGrid=mix.querySelector(':scope > .grid');
+  const options=folding('底色、拍數與牌庫','mobileFusionOptions',mix.querySelector(':scope > .puzzle-deck'));
+  for(const node of [by('bodyColorField'),by('customBodyRow'),by('sceneBeatRow'),by('symbolDeckPicker'),by('symbolDeckGallery')])move(node,options.content);
+  if(lastGrid)lastGrid.setAttribute('data-mobile-primary','fusion');
+  restores.push(()=>lastGrid?.removeAttribute('data-mobile-primary'));
+  const evidence=q('.nordic-evidence'), evidenceFold=folding('標籤與研究來源','mobileDrugSources',evidence);
+  move(evidence,evidenceFold.content);
+  foldSection('avoidInputCard','我想避免的反應');
+  // Open the diary directly on the timeline, with the curve button still one tap away.
+  const events=foldSection('eventRecords','事件與歷史基線'), curve=by('referenceCurveSection');
+  remember(events);curve.after(events);
+  for(const [id,title] of [['sourceReportsSection','自述來源'],['helpSettings','設定 sitter'],['localDataSection','本機資料與備份']])foldSection(id,title);
+ }
+ function updateLayout() {
+  if(media.matches){
+   if(!page.classList.contains('has-mobile-views')){
+    compact();page.classList.add('has-mobile-views');changeView(keyFromHash()||active);
+    try{history.scrollRestoration='manual'}catch{}
+   }
+   const t=document.getElementById(location.hash.slice(1));
+   if(t)targetView(t);
+   if(keyFromHash()&&Number.isFinite(history.state?.moodScroll))requestAnimationFrame(()=>window.scrollTo(0,history.state.moodScroll));
+  }else if(page.classList.contains('has-mobile-views')){
+   for(const undo of restores.reverse())undo();
+   restores=[];page.classList.remove('has-mobile-views');
+   try{history.scrollRestoration=previousScrollRestoration}catch{}
+  }
+ }
+ for(const button of nav.querySelectorAll('button[data-view]')){
+  button.addEventListener('click',()=>{
+   const next=button.dataset.view;
+   if(next===active)return;
+   scrollFor.set(active,window.scrollY);
+   try{
+    history.replaceState({moodView:active,moodScroll:window.scrollY},'',location.href);
+    history.pushState({moodView:next,moodScroll:scrollFor.get(next)??0},'','#view-'+next);
+   }catch{}
+   changeView(next,{focus:true});
+   window.scrollTo(0,scrollFor.get(next)??0);
+  });
+ }
+ nav.addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)||!e.target.matches('button[data-view]'))return;
+  const buttons=[...nav.querySelectorAll('button[data-view]')], i=buttons.indexOf(e.target);
+  e.preventDefault();
+  const next=e.key==='Home'?0:e.key==='End'?buttons.length-1:(i+(e.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;
+  buttons[next].focus();
+ });
+ document.addEventListener('click',e=>{
+  const link=e.target.closest?.('a[href^="#"]');
+  if(!media.matches||!link)return;
+  const target=by(link.getAttribute('href').slice(1));if(!target)return;
+  if(link.id==='mobileSitterSetup'&&by('helpPanel').open)by('helpPanel').close();
+  targetView(target);
+ });
+ for(const [id,dialog] of [['refHelpMobile','refDialog'],['knowledgeHelpMobile','knowledgeDialog']]){
+  by(id).addEventListener('click',()=>{by(dialog).close();by('quickHelp').click()});
+ }
+ window.addEventListener('hashchange',()=>{
+  if(!media.matches)return;
+  const key=keyFromHash();
+  if(key)changeView(key);else targetView(by(location.hash.slice(1)));
+ });
+ window.addEventListener('popstate',event=>{
+  if(!media.matches)return;
+  scrollFor.set(active,window.scrollY);
+  const key=event.state?.moodView||keyFromHash();
+  if(key){changeView(key);requestAnimationFrame(()=>window.scrollTo(0,event.state?.moodScroll??scrollFor.get(key)??0));}
+  else targetView(by(location.hash.slice(1)));
+ });
+ window.addEventListener('pagehide',()=>{
+  if(!media.matches||!keyFromHash())return;
+  try{history.replaceState({moodView:active,moodScroll:window.scrollY},'',location.href)}catch{}
+ });
+ media.addEventListener('change',updateLayout);
+ updateLayout();
+})();
+</script>
+</html>
