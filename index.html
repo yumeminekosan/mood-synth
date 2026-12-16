@@ -33,8 +33,13 @@
 #tarotCombination:not(:empty),#realMixRgb:not(:empty){display:block}
 .tarot-reading{border:1px solid #957ebb;border-radius:12px;padding:.8rem;background:#211a2d;color:#f6edfc}
 .tarot-reading h4{margin:0;font-size:1.12rem}.tarot-reading dt{color:#f3d9ff;font-weight:700}.tarot-reading dd{margin:0 0 .7rem}
-</style><main><header><div class="eyebrow">LOCAL LAB / 0.30 · 融合塔羅</div><h1>情緒合成器</h1><p class="sub">把感受調成一種顏色。把同時發生的事留在時間線上。</p><p id="storage" class="sub" role="status"></p><div class="row quick-actions" aria-label="快速求助"><button id="quickHelp" type="button">我感到不適</button><a id="quickSitter" class="call-sitter" hidden>呼叫 sitter</a></div><p id="quickHelpStatus" role="status"></p><button id="undoQuickHelp" type="button" hidden>撤回剛才的標記</button></header>
-<div><section aria-labelledby="mix"><h2 id="mix">01 / 我的情緒光譜</h2><label>情緒卡名稱<select id="emotionCardName"><option value="">由三軸自動命名</option><option>悲傷</option><option>平靜</option><option>憤怒</option><option>害怕</option><option>喜悅</option><option>麻木</option><option>矛盾</option></select></label><div id="axes"></div><p class="sub">焦慮、控制感、喚醒度分別畫成 R、G、B。這是自評的配色，不是 HiTOP 臨床分數。</p><div id="color" class="swatch" aria-hidden="true"></div><p id="reading"></p><p id="match" aria-live="polite"></p><p id="spectrumRarity" class="deck-stars"></p><p class="sub">最近模板由三軸等權距離得出，不是診斷。色軸不能判定個人的 CNS 環路、受體訊號或神經連接變化。</p><div class="row"></div><label>我想用自己的話記下此刻（可留空）<textarea id="inMyWords" maxlength="1000"></textarea></label><div class="row"><button id="saveMood">記錄此刻</button><span class="tag">48 個可重現模板</span></div><label>想查哪條情緒軸？<select id="researchAxisPicker"><option value="">先不選</option><option value="recent">跟隨最近調節的軸</option><option value="anxiety">焦慮</option><option value="arousal">喚醒度</option><option value="control">控制感</option></select></label>
+</style><main><header><div class="eyebrow">LOCAL LAB / 0.31.2-preview · 情緒稀有度與自述影響</div><h1>情緒合成器</h1><p class="sub">把感受調成一種顏色。把同時發生的事留在時間線上。</p><p id="storage" class="sub" role="status"></p><div class="row quick-actions" aria-label="快速求助"><button id="quickHelp" type="button">我感到不適</button><a id="quickSitter" class="call-sitter" hidden>呼叫 sitter</a></div><p id="quickHelpStatus" role="status"></p><button id="undoQuickHelp" type="button" hidden>撤回剛才的標記</button></header>
+<div><section aria-labelledby="mix"><h2 id="mix">01 / 我的情緒光譜</h2><label>情緒卡名稱<select id="emotionCardName"><option value="">由三軸自動命名</option><option>悲傷</option><option>平靜</option><option>憤怒</option><option>害怕</option><option>喜悅</option><option>麻木</option><option>矛盾</option></select></label><div id="axes"></div><p class="sub">焦慮、控制感、喚醒度分別畫成 R、G、B。這是自評的配色，不是 HiTOP 臨床分數。</p><div id="color" class="swatch" aria-hidden="true"></div><p id="reading"></p><p id="match" aria-live="polite"></p><p id="spectrumRarity" class="deck-stars"></p><p class="sub">最近模板由三軸等權距離得出，不是診斷。色軸不能判定個人的 CNS 環路、受體訊號或神經連接變化。</p><details id="personalColorPanel"><summary>學習我的情緒顏色（僅此瀏覽器）</summary>
+<p class="sub">選擇上方的情緒卡名稱或使用最接近的模板，調好三軸，再挑一個你想用的顏色。相近的自評會參考你標過的樣本。顏色和稀有度分開擬合；稀有度不代表嚴重度或普遍頻率。這不是對情緒、藥物或身體狀態的預測。</p>
+<div class="row"><label><input type="checkbox" id="personalColorEnabled" checked> 使用個人配色與標過的情緒稀有度</label></div>
+<div class="row"><label>此刻想用的顏色 <input id="personalColorInput" type="color" value="#8d79b4"></label><label>我給這個情緒的稀有度（可選） <select id="personalColorStars"><option value="">不評星</option><option value="1">1 · 普通</option><option value="2">2 · 少見</option><option value="3">3 · 稀有</option><option value="4">4 · 超稀有</option><option value="5">5 · 特殊</option></select></label><button id="personalColorAdd" type="button">記下這個樣本</button></div>
+<p id="personalColorModel" class="sub"></p><p id="personalColorNotice" class="sub" role="status"></p>
+<details><summary>查看與刪除樣本</summary><ul id="personalColorSamples"></ul><button id="personalColorReset" type="button">清空個人配色樣本</button></details><p class="sub">不讀取筆記或藥物紀錄，也不送出資料。樣本不包含在日誌備份；身體感受和 HiTOP 配色不變。</p></details><div class="row"></div><label>我想用自己的話記下此刻（可留空）<textarea id="inMyWords" maxlength="1000"></textarea></label><div class="row"><button id="saveMood">記錄此刻</button><span class="tag">48 個可重現模板</span></div><label>想查哪條情緒軸？<select id="researchAxisPicker"><option value="">先不選</option><option value="recent">跟隨最近調節的軸</option><option value="anxiety">焦慮</option><option value="arousal">喚醒度</option><option value="control">控制感</option></select></label>
 <p id="cardOneStudy" class="sub" hidden></p><a id="cardOneResearchLink" target="_blank" rel="noopener noreferrer" hidden>看這條軸的 fMRI 研究</a><details id="cnsResearch" class="mechanism-tile"><summary id="cnsResearchTitle">研究依據（需要時展開）</summary>
 <p class="sub">三軸連到相關實驗任務。滑桿只改你的自評，不估算你的 BOLD、受體或連接量。</p>
 <div class="grid">
@@ -75,19 +80,32 @@
  <label><span><span id="mixDepthLabel">融合深度</span> <output id="realMixWeight">0／4 格</output></span><input id="realMixDepth" type="range" min="0" max="4" value="0" aria-describedby="realMixLimit"></label>
  <label id="sceneBeatRow">場景進度 <output id="sceneBeatValue">6 拍</output><input id="sceneBeat" type="range" min="0" max="8" value="6" aria-describedby="realMixLimit"></label>
  </div>
- <p class="sub deck-legend">情緒星按圖鑑模板；融合星按自評的強度與情緒張力。怪物卡的收藏星只看本目錄的商品名數量，不代表臨床少見、藥效或安全。六星危險 Boss 是原始標籤警示，不是收藏等級。研究頻率另列。</p>
+ <p class="sub deck-legend">情緒星預設按圖鑑，有標記時可用本機擬合。融合卡有本人事後記錄時另列影響星，只表示自述變化的強度；無紀錄時沿用象徵星。怪物卡的收藏星只看本目錄的商品名數量，不代表臨床少見、藥效或安全。六星危險 Boss 是原始標籤警示，不是收藏等級。研究頻率另列。</p>
  <div class="puzzle-deck">
   <article class="deck-card deck-base"><div class="deck-eyebrow">01 / 玩家主題卡</div><div class="deck-stars" id="deckMoodStars"></div><small class="deck-tier" id="deckMoodTier"></small><div id="realMixBody" class="swatch" aria-hidden="true"></div><h4 id="bodyColorName">身體感受（未選）</h4></article>
   <article class="deck-card deck-drug"><div class="deck-eyebrow">02 / 怪物卡</div><div id="deckBoss" class="deck-boss" hidden><strong>⚠ 六星危險 Boss</strong><small id="deckBossText"></small><a id="deckBossSource" target="_blank" rel="noopener noreferrer">原始警示</a></div><div class="deck-stars" id="deckDrugStars" hidden></div><small class="deck-tier" id="deckDrugTier" hidden></small><div id="realMixInk" class="swatch" aria-hidden="true"></div><h4 id="mixInkName">尚未選擇藥物卡</h4><p class="deck-warning" id="deckDrugWarning" hidden></p></article>
-  <article class="deck-card deck-result"><div class="deck-eyebrow">03 / 最終塔羅</div><span id="deckFoilName" class="foil-badge" hidden></span><div class="deck-stars" id="deckFusionStars" hidden></div><small class="deck-tier" id="deckFusionTier" hidden></small><div id="realMixThird" class="swatch tarot-art" aria-hidden="true"><span id="tarotGlyph"></span></div><h4 id="deckFusionTitle">尚未融合</h4><small id="tarotCombination"></small><small id="realMixRgb"></small></article>
+  <article class="deck-card deck-result"><div class="deck-eyebrow">03 / 融合牌</div><span id="deckFoilName" class="foil-badge" hidden></span><div class="deck-stars" id="deckFusionStars" hidden></div><small class="deck-tier" id="deckFusionTier" hidden></small><div id="realMixThird" class="swatch tarot-art" aria-hidden="true"><span id="tarotGlyph"></span></div><h4 id="deckFusionTitle">尚未融合</h4><small id="tarotCombination"></small><small id="realMixRgb"></small></article>
  </div>
+ <label id="symbolDeckPicker">融合牌組<select id="symbolDeckFamily">
+ <option value="all">混合：全部牌組</option><option value="tarot">塔羅</option><option value="citadel">聖城</option><option value="weather">氣象</option><option value="echo">回聲</option><option value="classic">經典八張塔羅</option>
+ </select></label>
+ <details id="symbolDeckGallery"><summary>查看牌庫 · <span id="symbolDeckCount"></span></summary><label>翻閱這張牌<select id="symbolDeckBrowse"></select></label>
+ <article class="mechanism-tile"><h5 id="symbolPreviewTitle"></h5><p id="symbolPreviewSubhead"></p><p id="symbolPreviewReading"></p><p id="symbolPreviewQuestion"></p></article>
+ <p class="sub">翻閱不會覆蓋目前融合結果。配色深度不代表藥量或反應強度。</p></details>
  <div id="realFusionResult" class="mechanism-tile" hidden>
   <div id="tarotReading" class="tarot-reading" hidden>
  <h4 id="tarotReadingTitle"></h4>
- <p class="sub">象徵式推演，讀的是你的自評，不是預測服藥反應。藥卡參與牌面配色，不決定下一幕。</p>
+ <p class="sub">融合解牌是象徵敘事：情緒和所選藥卡可提供意象，格數只調整顏色。這不是服藥反應；藥物資料與警示在下方分列。</p>
  <dl><dt>牌意</dt><dd id="tarotMeaning"></dd><dt>下一幕</dt><dd id="tarotScene"></dd><dt>留給自己的問題</dt><dd id="tarotQuestion"></dd></dl>
  </div><p id="realFusionName" class="sub" role="status"></p>
-  <p id="cardThreeTrace" class="sub" hidden></p><div class="row"><a id="cardThreeAxisLink" href="#cnsResearch" hidden>看這條軸的研究依據</a><a id="cardThreeSpecialLink" href="#specialCnsCard" hidden>看特殊卡</a></div>
+  <details id="fusionImpact" class="mechanism-tile" hidden><summary>本人事後記錄 · 緩解或不適</summary>
+ <p class="sub">只記錄你已感到的變化，不推定是藥物造成，也不代表治癒或下一次的結果。由你決定何時記下。</p>
+ <p id="fusionImpactFor" class="sub"></p>
+ <div class="grid"><label>我觀察到<select id="fusionImpactDirection"><option value="">未選擇</option><option value="relief">主觀有緩解</option><option value="discomfort">主觀更不適</option><option value="unchanged">沒有明顯變化</option></select></label>
+ <label id="fusionImpactStrengthLabel">變化強度<select id="fusionImpactStrength"><option value="">選擇 1–5</option><option value="1">1 · 很輕</option><option value="2">2 · 輕</option><option value="3">3 · 中等</option><option value="4">4 · 明顯</option><option value="5">5 · 很明顯</option></select></label></div>
+ <div class="row"><button id="fusionImpactSave" type="button">保存這次觀察</button><button id="fusionImpactDelete" type="button" hidden>刪除這筆觀察</button><button id="fusionImpactUndo" type="button" hidden>撤銷上一步</button></div><p id="fusionImpactStatus" class="sub" role="status"></p>
+ <p class="sub">僅存這個瀏覽器，不在日誌匯出內。</p></details>
+ <p id="cardThreeTrace" class="sub" hidden></p><div class="row"><a id="cardThreeAxisLink" href="#cnsResearch" hidden>看這條軸的研究依據</a><a id="cardThreeSpecialLink" href="#specialCnsCard" hidden>看特殊卡</a></div>
   <details><summary>看三條色軸怎樣變化</summary>
    <p id="realFusionAxes"></p><p class="sub">由底色到第三色的 OKLab 座標。色名由 48 張色樣比對得出，不是情緒量表。</p>
   </details>
@@ -171,11 +189,11 @@
 <p id="knowledgeCoverage" class="sub"></p><label>成分或商品名<input id="knowledgeSearch" type="search" maxlength="100"></label>
 <label>證據層級<select id="knowledgeFilter"><option value="all">全部</option><option value="review">有人手核對的內容</option><option value="index">有官方原始連結</option><option value="missing">沒有確切官方索引</option></select></label>
 <p id="knowledgeStatus" role="status"></p><ol id="knowledgeResults"></ol><button id="moreKnowledge" type="button">再顯示 20 項</button></dialog>
-<dialog id="refDialog" aria-labelledby="refDialogTitle"><div class="row" style="justify-content:space-between"><h2 id="refDialogTitle">曲線小視窗</h2><button id="refClose" type="button" autofocus>關閉</button></div><p class="sub">預設曲線是無量綱的一房室合成示例，無實際藥量或給藥時程。匯入研究點後僅呈現原有區間；不預測個人濃度、效果或用藥時機。</p><div class="row"><button id="refDemo">Kaffee 合成示例</button>
+<dialog id="refDialog" aria-labelledby="refDialogTitle"><div class="row" style="justify-content:space-between"><h2 id="refDialogTitle">曲線日記</h2><button id="refClose" type="button" autofocus>關閉</button></div><p class="sub">預設曲線是無量綱的一房室合成示例，無實際藥量或給藥時程。匯入研究點後僅呈現原有區間；不預測個人濃度、效果或用藥時機。</p><div class="row"><button id="refDemo">Kaffee 合成示例</button>
 <label>吸收／消除曲線型<select id="pkProfile"><option value="fast">吸收相對較快</option><option value="matched">兩率相等</option><option value="slow">吸收相對較慢</option></select></label>
 <details id="tradeoffPanel"><summary>Kaffee 取捨實驗：峰值與曲線面積</summary><p class="sub">峰值與面積的權重可調。比較同一批無量綱教學曲線；非支配解代表一項誤差再降低，就得接受另一項變差。不連動任何真藥、情緒卡或風險。</p><label>峰值的權重 <input type="range" min="0" max="100" value="50" id="pkWeight"></label><button type="button" id="applyTradeoff">畫出目前權重的曲線</button><p id="tradeoffReadout" role="status"></p><p><a id="tradeoffSource" target="_blank" rel="noopener noreferrer">Kaffee 原碼：相對誤差與網格搜尋</a></p></details>
-<p id="pdLegend" class="sub">紫色：相對中央量；橙色虛線：教學飽和響應，與濃度共用 0–1 相對量尺度，不代表臨床效果。</p><label>匯入參考曲線 JSON <input type="file" id="refFile" accept=".json,application/json"></label></div><p><strong id="refName"></strong> · <a id="refSource" target="_blank" rel="noopener noreferrer"></a></p><svg id="refPlot" viewBox="0 0 640 150" role="img" aria-label="參考曲線與已選點"></svg><label>選擇曲線取樣點 <input type="range" min="0" max="100" value="0" id="refRange"></label><p id="refSelected"></p><p id="refSummary"></p><p>這個點的表情</p><div id="refFaces" class="row" role="group" aria-label="曲線註記表情"></div>
-<button id="refNote" type="button">保存這個曲線點</button><p id="refStatus" role="status"></p></dialog>
+<p id="pdLegend" class="sub">紫色：相對中央量；橙色虛線：教學飽和響應，與濃度共用 0–1 相對量尺度，不代表臨床效果。</p><label>匯入參考曲線 JSON <input type="file" id="refFile" accept=".json,application/json"></label></div><p><strong id="refName"></strong> · <a id="refSource" target="_blank" rel="noopener noreferrer"></a></p><svg id="refPlot" viewBox="0 0 640 150" role="img" aria-label="參考曲線、已選點和表情記號" style="cursor:crosshair"></svg><label>選擇曲線取樣點（鍵盤方向鍵亦可） <input type="range" min="0" max="100" value="0" id="refRange"></label><p id="refSelected" aria-live="polite"></p><p id="refSummary"></p><p>點圖選擇現有取樣點，再按表情即可留下當下自述。記錄時間和曲線相對時間分開保存。</p><div id="refFaces" class="row" role="group" aria-label="曲線註記表情"></div>
+<p id="refStatus" role="status"></p><h3>這條曲線的近期標記</h3><ol id="refDiary"></ol><p class="sub">顯示最近 24 筆；其餘可在時間線查看和撤回。</p></dialog>
 <section><h2>自述來源</h2><form id="redditRefForm"><label>Reddit 來源連結<input name="url" type="url" required placeholder="https://www.reddit.com/…"></label><label>這條自述的標籤<select name="tag"><option>不適</option><option>焦慮</option><option>平靜</option><option>嗜睡</option><option>困惑</option><option>注意力變化</option></select></label><button>加入參考連結</button></form><p>PsychonautWiki 與 Reddit 自述分開標記。只讀取你匯入的來源連結與感受標籤；不匯入帖子全文或劑量，不用來預測你的感受。</p><label>匯入整理過的來源 JSON <input type="file" id="sourceFile" accept=".json,application/json"></label><p id="sourceState" role="status">尚無資料。</p><ol id="sourceList"></ol></section>
 <section class="help" id="helpSettings"><h2>05 / 我感到不適</h2><p class="sub" id="sitterSetup">保存 sitter 電話後，會出現獨立的「呼叫 sitter」。沒有設定也可純記錄。</p>
 <label>sitter 稱呼（可留空）<input id="sitterName" maxlength="40" autocomplete="off"></label>
@@ -210,6 +228,99 @@ const templates=bands.flatMap((a,i)=>bands.flatMap((b,j)=>ctrl.map((c,k)=>({v:[a
 const nearest=v=>templates.map(t=>({...t,d:t.v.reduce((sum,x,i)=>sum+(x-v[i])**2,0)})).sort((a,b)=>a.d-b.d||a.id-b.id)[0];
 const spectrumRgb=([anxiety,arousal,control])=>[anxiety,control,arousal].map(v=>Math.round(22+2.15*v));
 const palette=v=>'rgb('+spectrumRgb(v).join(', ')+')';
+// PERSONAL_COLOR_CORE_BEGIN
+function createPersonalColorFit(){
+ const limit=120, radius=0.40, width=0.22;
+ const validAxes=v=>Array.isArray(v)&&v.length===3&&v.every(x=>Number.isInteger(x)&&x>=0&&x<=100);
+ const labelOk=x=>typeof x==='string'&&x.length>=1&&x.length<=48;
+ const validColor=c=>typeof c==='string'&&/^#[\da-f]{6}$/i.test(c);
+ const key=(label,v)=>JSON.stringify([label,...v]);
+ function clean(input){
+  const found=new Map();
+  if(!Array.isArray(input))return [];
+  for(const row of input.slice(-limit*2)){
+   if(!row||!validAxes(row.v)||!labelOk(row.label)||!validColor(row.color))continue;
+   const k=key(row.label,row.v);
+   found.delete(k);found.set(k,{label:row.label,v:[...row.v],color:row.color.toLowerCase(),...(validStars(row.stars)?{stars:row.stars}:{})});
+  }
+  return [...found.values()].slice(-limit);
+ }
+ const validStars=x=>Number.isInteger(x)&&x>=1&&x<=5;
+ function add(rows,label,v,color,stars){
+  if(!validAxes(v)||!labelOk(label)||!validColor(color))return clean(rows);
+  return clean([...clean(rows),{label,v,color,stars}]);
+ }
+ const unpack=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+ const distance=(v,w)=>Math.hypot(...v.map((x,i)=>(x-w[i])/100))/Math.sqrt(3);
+ function fit(v,label,rows,base){
+  if(!validAxes(v)||!labelOk(label))return {rgb:[...base],mode:'default',n:0};
+  const same=clean(rows).filter(r=>r.label===label).map(r=>({...r,d:distance(v,r.v)})).sort((a,b)=>a.d-b.d);
+  if(same[0]?.d===0)return {rgb:unpack(same[0].color),mode:'exact',n:1};
+  const close=same.filter(r=>r.d<radius).slice(0,6);
+  if(close.length<2)return {rgb:[...base],mode:'default',n:close.length};
+  const weights=close.map(r=>Math.exp(-0.5*(r.d/width)**2)*(1-r.d/radius)**2), sum=weights.reduce((a,b)=>a+b,0);
+  const blend=Math.min(.95,sum/(sum+.45));
+  const rgb=base.map((x,i)=>Math.round(x*(1-blend)+blend*close.reduce((a,r,j)=>a+weights[j]*unpack(r.color)[i],0)/sum));
+  return {rgb,mode:'fitted',n:close.length};
+ }
+ function fitStars(v,label,rows){
+  if(!validAxes(v)||!labelOk(label))return {stars:null,mode:'default',n:0};
+  const same=clean(rows).filter(r=>r.label===label&&validStars(r.stars)).map(r=>({...r,d:distance(v,r.v)})).sort((a,b)=>a.d-b.d);
+  if(same[0]?.d===0)return {stars:same[0].stars,mode:'exact',n:1};
+  const near=same.filter(r=>r.d<radius).slice(0,6);
+  if(near.length<2)return {stars:null,mode:'default',n:near.length};
+  const w=near.map(r=>Math.exp(-.5*(r.d/width)**2)*(1-r.d/radius)**2), sum=w.reduce((a,b)=>a+b,0);
+  return {stars:Math.max(1,Math.min(5,Math.round(near.reduce((a,r,j)=>a+w[j]*r.stars,0)/sum))),mode:'fitted',n:near.length};
+ }
+ return {add,clean,fit,fitStars,key,limit};
+}
+// PERSONAL_COLOR_CORE_END
+const personalColorFit=createPersonalColorFit();
+const learnedKey='mood-synth-personal-colors-v1';
+let learned={rows:[],enabled:true};
+let learnedStorage=true;
+try{
+ const raw=localStorage.getItem(learnedKey);
+ if(raw&&raw.length<=70000){
+  const p=JSON.parse(raw);
+  learned={rows:personalColorFit.clean(p?.rows),enabled:p?.enabled!==false};
+ }
+}catch{learnedStorage=false}
+function emotionSampleLabel(){return $('emotionCardName').value||nearest(state.v).name}
+function emotionColorNow(){
+ const base=spectrumRgb(state.v);
+ return learned.enabled?personalColorFit.fit(state.v,emotionSampleLabel(),learned.rows,base):{rgb:base,mode:'off',n:0};
+}
+function emotionStarNow(){
+ return learned.enabled?personalColorFit.fitStars(state.v,emotionSampleLabel(),learned.rows):{stars:null,mode:'off',n:0};
+}
+function paintPersonalColor(){
+ const x=emotionColorNow(), label=emotionSampleLabel();
+ const status=x.mode==='off'?'已停用，使用原三軸配色。':x.mode==='exact'?'使用你在這個三軸位置直接指定的顏色。':x.mode==='fitted'?'融合 '+x.n+' 個同情緒的相近樣本。':'附近樣本不足，使用原三軸配色。';
+ const z=emotionStarNow(), rarity=z.stars?' 稀有度 '+z.stars+' 星（'+(z.mode==='exact'?'本人指定':z.n+' 筆近鄰擬合')+'）。':' 稀有度保留原規則。';
+ $('personalColorModel').textContent=label+' · '+status+rarity+' 本機共有 '+learned.rows.length+' 筆。';
+}
+function renderPersonalColorSamples(){
+ const list=$('personalColorSamples');
+ $('personalColorEnabled').checked=learned.enabled;
+ const rows=learned.rows.slice().reverse().map(row=>{
+  const item=node('li',row.label+' · '+row.v.join(' / ')+' · '+row.color+(row.stars?' · '+row.stars+' 星':'')+' ');
+  const button=node('button','刪除');button.type='button';button.setAttribute('aria-label','刪除 '+row.label+' '+row.v.join(' / ')+' 的配色');
+  button.onclick=()=>{
+   const key=personalColorFit.key(row.label,row.v);
+   learned.rows=learned.rows.filter(r=>personalColorFit.key(r.label,r.v)!==key);
+   storePersonalColor('已刪除樣本。');
+  };item.append(button);return item;
+ });
+ list.replaceChildren(...rows);
+ $('personalColorReset').disabled=learned.rows.length===0;
+}
+function storePersonalColor(message){
+ try{localStorage.setItem(learnedKey,JSON.stringify(learned));learnedStorage=true}catch{learnedStorage=false}
+ $('personalColorNotice').textContent=message+(learnedStorage?'':' 瀏覽器無法儲存，僅保留於本頁。');
+ renderPersonalColorSamples();renderMood();refreshRealPuzzle();
+}
+
 const hslRgb=([a,b,c])=>{
  const h=(10+(100-a)*2.55-0.565*b+360)%360/30,s=(25+.55*a+.12*b)/100,l=(23+.36*c+.09*(100-b))/100;
  const f=n=>{const k=(n+h)%12;return l-s*Math.min(l,1-l)*Math.max(-1,Math.min(k-3,9-k,1))};
@@ -272,7 +383,8 @@ const axes=labels.map((name,i)=>{
  field.oninput=()=>{lastSpectrumAxis=['anxiety','arousal','control'][i];state.v[i]=+field.value;save();renderMood();refreshRealPuzzle()};return {out,field};
 });
 function renderMood(){
- const t=nearest(state.v), color=palette(state.v);
+ const t=nearest(state.v), color='rgb('+emotionColorNow().rgb.join(', ')+')';
+ paintPersonalColor();
  axes.forEach(({out,field},i)=>{field.value=state.v[i];out.textContent=state.v[i]+' / 100'});
  $('reading').textContent=labels.map((n,i)=>n+' '+state.v[i]).join(' / ')+'  ·  '+color;
  $('color').style.background=color;$('match').textContent='最接近：'+t.name+' （#'+t.id+'）';
@@ -456,12 +568,28 @@ function toyKaffeeFrontier(weight){
 
 
 (()=>{
- const ns='http://www.w3.org/2000/svg', cv=$('refPlot'), left=32,right=610,top=18,bottom=123;
+ const ns='http://www.w3.org/2000/svg', cv=$('refPlot'), left=32,right=610,top=25,bottom=123;
+ // Curve identity is local display metadata, not a security or evidence guarantee.
+ function diaryKey(r){
+  const input=JSON.stringify([r.label,r.unit,r.timeUnit,r.source,r.points,r.response??null]);
+  let a=0x811c9dc5,b=0x9e3779b9;
+  for(let i=0;i<input.length;i++){let c=input.charCodeAt(i);a=Math.imul(a^c,0x01000193);b=Math.imul(b^c,0x85ebca6b);}
+  return [a,b].map(v=>(v>>>0).toString(16).padStart(8,'0')).join('');
+ }
+ function pickCurvePoint(points,target){
+  let lo=0,hi=points.length-1;
+  while(lo<hi){const i=(lo+hi)>>>1;if(points[i][0]<target)lo=i+1;else hi=i;}
+  return lo>0&&target-points[lo-1][0]<=points[lo][0]-target?lo-1:lo;
+ }
+ function curveNotes(records,key){
+  return records.filter(e=>e.type==='ref-note'&&e.curve?.key===key&&emojis.includes(e.emoji)).sort((a,b)=>b.time-a.time).slice(0,24);
+ }
  function makeDemo(profile){
   const rows=modelShape(profile);
   return {label:'Kaffee 一房室・無量綱示例'+(profile==='matched'?'（兩率相等）':profile==='slow'?'（吸收較慢）':'（吸收較快）'),unit:'相對量',timeUnit:'τ',source:KAFFEE_REFERENCE, points:rows.map(r=>r.slice(0,2)), response:rows.map(r=>[r[0],r[4]])};
  }
- let model=makeDemo('fast'),index=0;
+ let model=makeDemo('fast'),index=0,modelKey=diaryKey(model);
+ function setCurve(next){model=next;modelKey=diaryKey(model);index=0;}
  function el(tag,attrs,text){
   const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(text)n.textContent=text;cv.append(n);return n;
  }
@@ -474,6 +602,23 @@ function toyKaffeeFrontier(weight){
   $('pdLegend').hidden=!model.response;
   if(model.response)el('polyline',{points:model.response.map(([x,y])=>xx(x)+','+yy(y)).join(' '),fill:'none',stroke:'#ffb58c','stroke-width':'2','stroke-dasharray':'4 3'});
   el('circle',{cx:xx(pt[index][0]),cy:yy(pt[index][1]),r:5,fill:'#ffb58c'});
+  const notes=curveNotes(state.records,modelKey), placed=new Set();
+  for(const e of notes){
+   const t=e.curve.t,x=xx(t);
+   if(t<min||t>max)continue;
+   const bin=Math.round(x/18);
+   if(placed.has(bin))continue;
+   placed.add(bin);
+   el('text',{x,y:16,'text-anchor':'middle','font-size':15,'aria-hidden':'true','data-diary-marker':e.id},e.emoji);
+  }
+  const list=$('refDiary');list.replaceChildren();
+  for(const e of notes){
+   const li=node('li',''), del=node('button','撤回');del.type='button';
+   del.setAttribute('aria-label','撤回 '+e.emoji+' '+dateText(e.time)+' 曲線標記');
+   del.onclick=()=>{remove(e.id);drawRef();$('refRange').focus();$('refStatus').textContent='已撤回該曲線標記。';};
+   li.append(node('span',e.emoji+' '+dateText(e.time)+' · 曲線 '+num(e.curve.t)+' '+e.curve.timeUnit+' '),del);list.append(li);
+  }
+  if(!notes.length)list.append(node('li','這條曲線還沒有標記。'));
   el('text',{x:left,y:142,fill:'#b6bed2','font-size':11},num(min)+' '+model.timeUnit);
   el('text',{x:right,y:142,fill:'#b6bed2','font-size':11,'text-anchor':'end'},num(max)+' '+model.timeUnit);
   const s=curveSummary(pt);
@@ -484,44 +629,42 @@ function toyKaffeeFrontier(weight){
   $('refRange').max=pt.length-1;$('refRange').value=index;
  }
  cv.onclick=e=>{
-  const p=cv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const x=p.matrixTransform(cv.getScreenCTM().inverse()).x;
+  const ctm=cv.getScreenCTM();if(!ctm)return;
+  const p=cv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const x=p.matrixTransform(ctm.inverse()).x;
   const points=model.points, t=points[0][0]+Math.max(0,Math.min(1,(x-left)/(right-left)))*(points.at(-1)[0]-points[0][0]);
-  index=points.reduce((best,p,i)=>Math.abs(p[0]-t)<Math.abs(points[best][0]-t)?i:best,0);drawRef();
+  index=pickCurvePoint(points,t);drawRef();$('refStatus').textContent='選好點了，可按表情記錄。';
  };
  $('refRange').oninput=()=>{index=+$('refRange').value;drawRef()};
- const showSynthetic=()=>{model=makeDemo($('pkProfile').value);index=0;$('refStatus').textContent='已切換為無量綱示例。';drawRef()};
+ const showSynthetic=()=>{setCurve(makeDemo($('pkProfile').value));$('refStatus').textContent='已切換為無量綱示例。';drawRef()};
  $('refDemo').onclick=showSynthetic;$('pkProfile').onchange=showSynthetic;
  $('tradeoffSource').href=KAFFEE_GRID;
  function tradeoffDraw(apply){
   const weight=+$('pkWeight').value/100, result=toyKaffeeFrontier(weight), x=result.choice;
   $('tradeoffReadout').textContent='峰值 '+Math.round(weight*100)+'% ／面積 '+Math.round(100-weight*100)+'%；'+result.count+' 條曲線，'+result.frontier.length+' 組非支配解。教學目標：峰值 '+result.target.peak+'、面積 '+result.target.area+'。選中曲線：峰值 '+num(x.peak)+'、面積 '+num(x.auc)+'；相對誤差 '+num(x.loss[0]*100)+'% ／ '+num(x.loss[1]*100)+'%。';
   if(apply){
-   model={label:'Kaffee 曲線取捨 · 無量綱教學',unit:'相對量',timeUnit:'τ',source:KAFFEE_GRID,points:x.points,response:x.points.map(([t,v])=>[t,v/(.25+v)])};
-   index=0;drawRef();$('refStatus').textContent='已畫出教學曲線，不影響藥卡。';
+   setCurve({label:'Kaffee 曲線取捨 · 無量綱教學',unit:'相對量',timeUnit:'τ',source:KAFFEE_GRID,points:x.points,response:x.points.map(([t,v])=>[t,v/(.25+v)])});
+   drawRef();$('refStatus').textContent='已畫出教學曲線，不影響藥卡。';
   }
  }
  $('pkWeight').oninput=()=>tradeoffDraw(false);
  $('applyTradeoff').onclick=()=>tradeoffDraw(true);
  tradeoffDraw(false);
- $('refFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>1024*1024)throw Error('檔案上限 1 MB。');const next=readCurve(JSON.parse(await f.text()));model=next;index=0;drawRef();$('refStatus').textContent='已載入參考曲線。'}catch(err){$('refStatus').textContent='未載入：'+err.message;}finally{e.target.value=''}};
+ $('refFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>1024*1024)throw Error('檔案上限 1 MB。');const next=readCurve(JSON.parse(await f.text()));setCurve(next);drawRef();$('refStatus').textContent='已載入參考曲線。'}catch(err){$('refStatus').textContent='未載入：'+err.message;}finally{e.target.value=''}};
  const rd=$('refDialog');
  $('refOpen').onclick=()=>{if(rd.open)return;rd.showModal();drawRef()};
  $('refClose').onclick=()=>rd.close();
  rd.addEventListener('close',()=>$('refOpen').focus());
- let refFace='';
- function refreshRefFaces(){
-  for(const b of $('refFaces').children)b.setAttribute('aria-pressed',String(b.textContent===refFace));
- }
  for(const emoji of emojis){
-  const b=node('button',emoji);b.type='button';b.setAttribute('aria-label','曲線標記 '+emoji);
-  b.onclick=()=>{refFace=refFace===emoji?'':emoji;refreshRefFaces()};$('refFaces').append(b);
+  const b=node('button',emoji);b.type='button';b.setAttribute('aria-label','記錄曲線標記 '+emoji);
+  b.onclick=()=>{
+   if(!rd.open)return;
+   const t=model.points[index][0];
+   add({type:'ref-note',time:Date.now(),name:model.label,detail:$('refSelected').textContent,emoji,source:model.source,
+    curve:{key:modelKey,t,timeUnit:model.timeUnit}},'已記錄曲線註記');
+   drawRef();$('refStatus').textContent=(persistent?'已記錄 ':'已在這個分頁暫存 ')+emoji+' · 曲線 '+num(t)+' '+model.timeUnit+'；可撤回。';
+  };
+  $('refFaces').append(b);
  }
- refreshRefFaces();
- $('refNote').onclick=()=>{
-  if(!rd.open)return;
-  add({type:'ref-note',time:Date.now(),name:model.label,detail:$('refSelected').textContent,emoji:refFace,source:model.source},'已記錄曲線註記');
-  $('refStatus').textContent='已保存這個點'+(refFace?' '+refFace:'')+'。可在時間線撤回。';
- };
  let sourceRefs=[];
  function addSourceRefs(rows){
   sourceRefs=readSources([...sourceRefs,...rows]);
@@ -550,7 +693,7 @@ const mechanics=Object.freeze([{"key":"midazolam","label":"咪達唑侖（midazo
 function refreshRealPuzzle(){
  const words=(state.words||'').trim();
  $('puzzleAxes').textContent=labels.map((n,i)=>n+' '+state.v[i]).join('／');
- $('puzzleSwatch').style.background=palette(state.v);
+ $('puzzleSwatch').style.background='rgb('+emotionColorNow().rgb.join(', ')+')';
  renderRealVisual();
  $('puzzleWords').textContent=words?'我的原話：'+words:'還沒寫下原話。只看三軸也可以。';
 }
@@ -873,7 +1016,7 @@ function showAxisArticle(){
 }
 $('cardThreeAxisLink').onclick=e=>{e.preventDefault();showAxisArticle()};
 $('researchAxisPicker').onchange=renderRealVisual;
- $('emotionCardName').onchange=renderRealVisual;
+ $('emotionCardName').onchange=()=>{renderMood();refreshRealPuzzle()};
 let bridgeKey='';
 function renderResearchBridge(rec){
  const axis=researchAxisKey(), route=axisResearchRoutes[axis];
@@ -939,6 +1082,52 @@ function renderSpecialCns(rec){
  }
 }
 $('avoidChoice').onchange=()=>renderSpecialCns(byKey.get($('drugRef').value));
+// Personal retrospective notes are distinct from evidence, diagnosis, and future expectations.
+const impactStoreKey='mood-synth-personal-fusion-impact-v1', impactLimit=120;
+const impactDirections=Object.freeze({relief:'主觀有緩解',discomfort:'主觀更不適',unchanged:'沒有明顯變化'});
+let impactRows=new Map(), currentImpact=null, impactUndo=null;
+function validateImpact(raw){
+ if(!raw||typeof raw.key!=='string'||raw.key.length<1||raw.key.length>780||!Object.hasOwn(impactDirections,raw.direction)||
+  !Number.isInteger(raw.strength)||!Number.isFinite(raw.time)||Math.abs(raw.time)>8.64e15)return null;
+ if(raw.direction==='unchanged'?raw.strength!==0:raw.strength<1||raw.strength>5)return null;
+ return {key:raw.key,direction:raw.direction,strength:raw.strength,time:raw.time};
+}
+try{
+ const x=localStorage.getItem(impactStoreKey);
+ if(x&&x.length<=130000){
+  const data=JSON.parse(x);
+  if(Array.isArray(data))for(const raw of data.slice(-impactLimit)){const row=validateImpact(raw);if(row)impactRows.set(row.key,row);}
+ }
+}catch{}
+function updatePersonalImpact(active,rec,track,baseName){
+ $('fusionImpact').hidden=!active;
+ if(!active){currentImpact=null;return null}
+ const key=JSON.stringify([rec.referenceKey||rec.key,track,baseName,...state.v]);
+ const row=impactRows.get(key);
+ if(currentImpact?.key!==key){
+  currentImpact={key};
+  $('fusionImpactDirection').value=row?.direction??'';
+  $('fusionImpactStrength').value=row?.strength?String(row.strength):'';
+  $('fusionImpactStatus').textContent='';
+ }
+ $('fusionImpactFor').textContent=baseName+' ＋ '+rec.name+(row?' · 最近保存：'+dateText(row.time):'');
+ $('fusionImpactStrength').disabled=$('fusionImpactDirection').value==='unchanged';
+ $('fusionImpactDelete').hidden=!row;
+ $('fusionImpactUndo').hidden=impactUndo?.key!==key;
+ $('fusionImpactSave').textContent=row?'更新這筆觀察':'保存這次觀察';
+ return row??null;
+}
+function applyPersonalImpact(next,message,undoing=false){
+ if(!currentImpact)return;
+ const key=currentImpact.key;
+ if(!undoing)impactUndo={key,previous:impactRows.get(key)??null};else impactUndo=null;
+ if(next)impactRows.set(key,next);else impactRows.delete(key);
+ let saved=true;
+ try{localStorage.setItem(impactStoreKey,JSON.stringify([...impactRows.values()]))}catch{saved=false}
+ currentImpact=null;
+ renderRealVisual();
+ $('fusionImpactStatus').textContent=message+(saved?'':' 瀏覽器未能保存；僅留在本分頁。');
+}
 const deckRarityNames=['','普通','少見','稀有','超稀有','特殊閃卡'];
 function emotionRarity(v,template,chosen){
  const [a,r,c]=v;
@@ -964,6 +1153,219 @@ function showDeckRarity(starId,tierId,stars,caption,show=true){
  el.setAttribute('aria-label',stars?caption+'，'+stars+' 星':'不評級');
  tag.textContent=show?caption:'';
  el.closest('.deck-card').dataset.tier=String(stars||0);
+}
+/* Mood Synth · mio · symbolic cards. This module does not model drug effects. */
+(function(root){
+  "use strict";
+  const families = Object.freeze({
+    tarot: '塔罗牌', citadel: '圣城志', weather: '天候志', echo: '回声物'
+  });
+  const source = {
+    tarot: [
+      ['门槛上的愚者','鞋尖悬在门槛外，另一只脚还记得归路。','跨出去不是唯一的开始。'],
+      ['缺席者的魔术桌','四样道具排齐，第五个空位留给临场的你。','不必把未知也演得很熟练。'],
+      ['倒扣月盘的祭司','月盘被倒扣，仍能听见杯底的潮声。','有些答案暂时不适合揭晓。'],
+      ['秋桌上的女皇','盛果的桌上放着一枚还没熟的柿子。','照顾也包括等到时候。'],
+      ['取下王冠的人','王冠放在窗台，风才碰得到他的额头。','能作决定，也能暂时不担当。'],
+      ['空椅子的教皇','桌上摆着教义，讲堂里却留了一张空椅。','留下一个声音的位置，不等于同意它。'],
+      ['未签名的恋人','契约底部没有笔迹，两杯茶仍然温热。','靠近不必先交出决定权。'],
+      ['没有辔绳的战车','车轮还在转，车手却放下了辔绳。','减速不等于把目标交出去。'],
+      ['掌心的狮牙','狮牙立在掌心，手指没有合拢。','力量可以被看见，而不必被证明。'],
+      ['借火的隐士','提灯的人向过路者借一小簇火。','独处与接受帮助并不矛盾。'],
+      ['浅水里的命运轮','木轮在浅水里转，只带起一圈细纹。','变化不一定需要一个戏剧性的理由。'],
+      ['半边天平','天平左端站人，右端只放了影子。','有些重量只是还没被说出来。'],
+      ['将伞挂起的倒吊者','倒挂的伞接到雨，不再把雨推开。','换个角度会改变你正在保护什么。'],
+      ['送别旧季的人','他留住围巾，把褪色的票根放走。','告别一部分，不必否定全部。'],
+      ['在瓷缸里调水','两勺水在缸中交汇，颜色没有立刻变匀。','彼此靠近需要一点静置的时间。'],
+      ['开锁的影魔','锁开了，影子在门外等你的手势。','束缚与习惯也许不是同一件事。'],
+      ['高塔的最后一砖','砖落下来，原处露出一扇一直被封的窗。','失去一个解释，可以换回一个问题。'],
+      ['井底星盘','星光落到井里，提水的人顺手捞起一颗。','盼望也可以小到足够装进口袋。'],
+      ['影月下的双犬','两只犬看向同一轮月，叫声却不同拍。','不同感受可以共用同一个夜晚。'],
+      ['未坐满的日晷','影子占了半张椅，另外半张让给清晨。','好转不用把难过赶出房间。'],
+      ['钟响以前的判词','纸上的句子写到一半，钟还没响。','现在的理解不必是最后版本。'],
+      ['世界的背面','地图翻过来，背面有一行写给自己的话。','一次结束，也可能只是翻页。'],
+      ['无把柄的圣杯','杯沿还带余温，没有哪边显得更适合握住。','喜欢和拥有之间，可以留一点空。'],
+      ['三柄木剑','三柄剑其实是木头，放下以后彼此才看清。','整理一次争执，不必判定谁全错。'],
+      ['折旧的金环','金币的图案磨去，边缘还看得到上一任的手迹。','价值不全由新鲜程度决定。'],
+      ['逆光里的短杖','短杖在墙上有一道比主人高的影。','意愿可能很大，行动可以很小。'],
+      ['睡着的侍从','侍从靠在桌角，给未送出的信压上鹅卵石。','休息不是对承诺的背叛。'],
+      ['换靴的骑士','马已经备好，骑士仍回去换一双合脚的靴。','进度不值得拿舒服程度交换。'],
+      ['水边的无冕王后','她坐在河堤上，不用仪式就能听清一件事。','照顾自己的需要不需要观众。'],
+      ['带着围裙的王','王脱下披风去洗一只碗，争论暂时停在厅里。','有时小动作胜过一个大裁决。'],
+      ['留白牌','牌心整页没有画，只角落印着你的手形。','不必马上替今天写结语。'],
+      ['翻转的门镜','门镜外面是来客，翻转以后是过来开门的你。','从自己这边看一眼，也许就够了。']
+    ],
+    citadel: [
+      ['不落的毁灭圣城','不落：仍站着的是底线与见证者。毁灭：倒下的是一套再也护不住人的旧秩序。','这座城里，你想修的是门、桥，还是一间可以关灯的屋？'],
+      ['静水护城河','河水不动，浅滩上的石头却被逐年磨圆。','不回应，可以是给边界一点时间。'],
+      ['春天的税收藏','税吏打开盒子，里面全是居民交来的种子。','今天愿意保存的东西，不一定要当场兑现。'],
+      ['赦免的北门','北门揭下告示，把长椅留给刚回来的人。','允许回来，不代表忘记发生过什么。'],
+      ['漏雨的避难所','漏雨：回廊故意不盖最后一块瓦，因此还有一格湿着。避难所：正是那格没封死，街上的人才能看见檐下亮着一盏灯。','藏身之处不必密不透风，才算在保护你。'],
+      ['倒挂的钟楼','钟倒扣在地，声音只够传到最近一户人家。','把呼声先交给最够得到的人。'],
+      ['纸墙城垒','纸墙能挡告示，却挡不住孩子飞来的纸鹤。','同一条界线，可以有邀请的一面。'],
+      ['失火后的议厅','灰还没有扫，桌下先找到彼此用过的两把椅子。','回顾一件事，也可以从共同的位置开始。'],
+      ['不上锁的秘藏','不上锁：粮仓的门不查谁来拿粮。秘藏：还有一件事始终不公开，谁今天已经饿到不得不来。','开放一扇门，不等于打开一个人的隐私。'],
+      ['绕城而卧的桥','桥工没有把它接上对岸，而是先接回自己脚下。','连接别人之前，也可以连接自己的立足点。'],
+      ['秋收后的哨塔','哨塔不再发号，窗口垂下一束晒干的谷穗。','警醒久了的人，也有收工的时候。'],
+      ['带灯穿行的城门','夜里城门没撤，墙上挂灯让行人看得清入口。','设界线也可以讲清怎样靠近。'],
+      ['修窗的降将','昔日将领在坏窗格里一块块安进新玻璃。','改变身份之前，可以先做一件具体的事。'],
+      ['没有故乡的归途','没有故乡：沿路每块界碑都写着别人的名字。归途：井边留着一只人人能用的杯，到了这里不用先证明自己属于哪里。','归属也可以从一次不查来历的招待开始。'],
+      ['无字的证词石','无字：错误的字被凿掉，连落款也被雨磨平。证词：灯斜照时还能看见改字的凿痕，有人确实回到过自己的错误旁边。','改过什么，不必靠留住原错来证明。'],
+      ['难民的花台','路过的人在墙根各埋一枚种子，没谁要求署名。','暂住也可能给世界留下一角颜色。'],
+      ['过期的通行诏','印章已经褪色，守门人还是亲手提起栏杆。','某些旧许可可以归还，选择还在你手里。'],
+      ['下雪的审判庭','靴印走进大厅，又一步一步被新雪覆盖。','旧的判词可以在记忆里，不必一直摆在心里。'],
+      ['借来的旌旗','城上旗子是邻村的，风向却由这边的树说明。','借一份词汇，不必借走你的立场。'],
+      ['护国图书室','卷册在窗边晾开，边角的旧折痕被保留。','保留证据和允许新读法并不冲突。'],
+      ['最后抵达的领路灯','最后抵达：灯手总让别人先过桥。领路：他把灯转向队尾，照的是快跟丢而不是走在前面的人。','有一种带路，是不让最后一个人失去路。'],
+      ['一封不用读的赎信','信被压在青砖下，寄信人仍把钥匙还给你。','被交还的选择，可以暂时不使用。'],
+      ['停工才砌成的城','停工：墙只垒了一半，石匠搬一张长桌去阴凉处。砌成：大家第一次在墙还没封顶的地方好好吃了顿饭，城这才有了住起来的样子。','有时停一下，才发现自己到底在建什么。'],
+      ['烧过三次的市集','新摊位很小，旧过道的位置却一直留着。','重来不需要一次完成全盘。'],
+      ['熄灭后的引航塔','熄灭：守灯人关了高处的强光，免得潮雾把光反照回来。引航：他在台阶上留一盏低灯，看不见岸的人也能先找到第一阶。','光不是越亮越有用，有时只是要放对地方。'],
+      ['没征税的王座','王座在档案库里，征税条例已被拿出去讨论。','权力的象征可以留着，决定可以重谈。'],
+      ['不看城门的守城像','不看城门：石像背朝欢迎贵客的大街。守城：它低头守着一条没写进地图的回家小路，小路上走的是最晚回来的人。','把注意力从最显眼处移开，有时才看见正需要守护的事。'],
+      ['军鼓花盆','鼓皮拆掉，木桶里终于能长一株草。','把原来只用来催促的东西重新安置。'],
+      ['只有背影的肖像馆','壁上每张画像都背着身，窗户面朝街。','并不是每一个视角都要解释给别人。'],
+      ['被改作庭院的壕','最深的一段沟有人铺石种树，另一段还是沟。','改造不必一次把所有历史抹平。'],
+      ['换班守夜人','两支蜡烛在凌晨重叠，后一支先点亮才交班。','交接可以允许一阵子两个人都在。'],
+      ['重新划过的边界','新线画得比旧线短，故意绕开一株老树。','保留的不是旧规则，而是它曾想保护的东西。']
+    ],
+    weather: [
+      ['透明冰雨','雨落地才有声音，在半空几乎看不见。','看不见不等于感觉不真。'],
+      ['雪停以后的回潮','积雪不再加厚，门槛上却出现一条浅线。','停下暴风，也还需要一点收尾。'],
+      ['太阳雨的玻璃','同一扇玻璃上，一半是金色，一半是雨迹。','快乐和不安可以同时出现。'],
+      ['没有方向的微风','纸条微微挪动，路标上的箭头保持不变。','一阵触动不必成为新方向。'],
+      ['三色晚霞','橙、紫和灰各自留在天边，没有谁盖过谁。','今天可以不是一种情绪。'],
+      ['暴雨前的候车棚','远处雷还没到，棚下先有人往里站了一步。','提前留一点庇护不等于猜定坏结局。'],
+      ['沙丘上的雾','早晨看不到远方，脚下每一下却很结实。','不知道下一公里，也能确认眼前。'],
+      ['忽明的积云','云边又亮了一次，底下的影子仍然很深。','亮的出现不需要暗的马上离开。'],
+      ['梯子上的湿气','最高一级没湿，手握的那一级却起了一层水。','难的未必是最高处，也可能是落手处。'],
+      ['淌过热石板的雪','一瓣雪先融，余下的花形在边缘留了一瞬。','缓一小块，不等于必须全好了。'],
+      ['荒野的露瓶','近乎空的瓶子过了一夜，聚起指尖大小的露。','恢复也可以靠一点点的积累。'],
+      ['屋檐以下的晴天','主街还在下雨，檐下的石头已有一面干了。','哪怕一小块地方，也可以暂时安稳。'],
+      ['干雷','响声已经划过屋顶，院里的水缸还没有落雨。','听见动静，不等于事情已经发生。'],
+      ['合法的暗云','云停在山上，没有按预报向前。','情绪也可以暂时不表态。'],
+      ['对折的北风','来风穿过两道门，撞上同一条围巾。','给进来的事和出去的话留不同出口。'],
+      ['月光夹雪','雪没有发光，光使每一瓣的边线更清楚。','照亮细节，不必替细节定性。'],
+      ['玻璃温室里的霜','一层霜贴在玻璃外，叶子还翠绿。','表面的冷，不等于里面也冷透了。'],
+      ['午间返潮','桌上留下杯底印，太阳已经升得很高。','过去留下痕迹，不代表现在没有变化。'],
+      ['绕山的雨线','乌云朝另一面走，山脊这边只闻到泥土。','险兆经过，也不一定在你身上落下。'],
+      ['开花的霰','小冰粒滚到花心，花没有改变开合的方向。','一个打断不必改变你正在做的事。'],
+      ['灯下的飞尘天气','空气看上去干净，灯刚亮才看见细屑。','更看清一点，不表示情况刚刚变坏。'],
+      ['满江回暖','江冰松了又合，岸上的柳条倒先软下来。','不同部分可以用不同的速度回来。'],
+      ['风暴眼的稻穗','风声忽停，一根稻穗还在慢慢直起。','安静出现时，可以先只安静一会。'],
+      ['盲窗里的朝阳','窗帘没拉开，底下一线光还是翻了进来。','不想全打开，仍可留一条缝。'],
+      ['树后的小旋风','叶子绕出一个圈，树干没有动。','表层的旋转，有时不需要牵动根。'],
+      ['封存的初霜','你把叶子压在透明纸里，霜融了，叶脉还在。','一件事的感觉和它留下的形状不是同一件。'],
+      ['蓝色东雨','东方落雨，地上有一片比别处更冷的水。','说出差别，不必先评价哪边更好。'],
+      ['寂静落雹','敲窗声停后，你才觉察自己一直攥着把手。','慢慢松手也是一种结束。'],
+      ['折返到港的季风','旧风带回一个曾经熟悉的味道，它没有带回那天。','熟悉不等于重复。'],
+      ['蚕豆叶上的虹','虹小到只有一片叶子宽，辨得出三道分明的色。','有时三种感觉只需要一小片地方。'],
+      ['沉入河床的白昼','正午的云影贴过河面，立刻沉进另一种亮处。','暂时没看见某份光，不等于它不存在。'],
+      ['雪中通风口','墙角出一股暖气，雪粒轻轻跳起来。','留点流动，比立即升温更可行。']
+    ],
+    echo: [
+      ['钥匙和不再用的锁','钥匙仍在掌心，旧门已经拆掉。','可以感谢旧习惯曾提供的保护，再决定是否带走它。'],
+      ['寄往昨天的便签','日期写早了一天，但纸上的字还没干。','允许今天来解释昨天。'],
+      ['圆桌底下的水渍','谁都没看见桌面洒水，桌脚已经吸进一道暗线。','别只检查表面，也给感受一个位置。'],
+      ['缝线停在一半','针停在温热的衣角，剪刀没有碰剩下的线。','修到能穿就好，也可以约下一次再修。'],
+      ['七分钟的沙漏','最后一粒沙卡在细颈，等手稳一点才落下来。','给决定加一小段缓冲。'],
+      ['第三响电话','前两下听见了，第三下才想起自己可以不接。','回应的时间和方式都可以选。'],
+      ['孤岛咖啡杯','杯边有一道不属于你的口红印，杯底写着你的姓。','东西可以带着别人，也仍是你的。'],
+      ['最后才响的铃','房里先静了半分钟，门铃才轻响一声。','迟来的讯号也值得听清。'],
+      ['拉链里的蓝线','拉链滑过衣缝，顺手带出一段亮蓝旧线。','打开一处小结，不必把整件衣服拆开。'],
+      ['抽屉的第一层','开了好多年才发现，抽屉底下还有一层可取下的纸。','继续了解自己不等于从头再来。'],
+      ['半瓶玻璃墨','摇过以后墨色很深，一静置，就看见瓶底的沉粒。','给一段感受时间，它可能显出不同部分。'],
+      ['背面的黑胶纹','一面是乐章，另一面因为没刻满而留下几秒杂音。','两次声音之间可以有一段不叫过渡的东西。'],
+      ['枕边两种布','枕套凹处是细棉，直角还是较硬的亚麻。','软和硬可以是同一个地方的两面。'],
+      ['总是早一拍的节拍器','手掌故意慢一点拍，终于听见乐句的另一头。','速度不一样，也能合着做一件事。'],
+      ['没找到配对的袜子','洗衣筐底的那只袜子被拿去擦亮了一面窗。','不成对不等于没有用途。'],
+      ['一张很轻的借条','字没写满，签名却已经被折出很深的印。','把心里担的重量说出来一点。'],
+      ['虫蛀的旧琴盒','木槽多了几个小洞，琴弦仍在同一高度。','器物受过损，不等于一切功能都没了。'],
+      ['松一圈的毛线球','毛线散出一圈，你把它放在腿上而不是拉紧。','不必把每种松动都看作散架。'],
+      ['不再准时的木表','木表只差几分钟，有人把它从腕上挪到桌面。','可以和旧标准换一种距离。'],
+      ['露出一角的照片','旧照片压在纸下，不必全部抽出来也认得那片蓝。','回忆可以只打开你愿意看的地方。'],
+      ['留了两次的汤匙','昨晚忘了洗，今晚才发现它有一处适合放手的弯。','不完美的延迟有时让你看清形状。'],
+      ['两面收音机','调频的一面忙着接收，另一面只在安静里共振。','积极找答案与停一会儿都可以。'],
+      ['蓝盒里的白粉笔','白笔磨掉一半，蓝盒内部第一次出现白色的壁画。','给使用痕迹一个位置。'],
+      ['饭票的断角','票根在门口缺了一角，厨房的人还是递出一碗汤。','有些需要不必等凭据齐了才承认。'],
+      ['借给晚餐的细刀','平时只切纸的细刀被拿去分了半只橙子。','今天可以给熟悉的工具换个轻一点的任务。'],
+      ['开口朝下的竹筒','竹筒倒过来并没空，里面仍然挂着一颗小纽扣。','清空以后剩下一点，也可以留下。'],
+      ['在潮声里用过的耳机','戴左边听乐句，拿掉右边还能听见外面的浪。','保留一条通向周围的声音。'],
+      ['最后一张小票','纸薄得能透光，手写的补充仍压在打印字上。','你的注释也算这段记录的一部分。'],
+      ['杯底的微缩车站','杯底只够印一座车站，没有时刻表。','知道停靠点，不必现在就选下一班。'],
+      ['忽然不用拨弦的琴','琴没有发音，却在别的乐器响过时微微振动。','没有开口，不等于没参与。'],
+      ['旧布包的第三格','原以为装饰的夹层，打开能塞进正好一张折纸。','可以用最小的新空间试着放一件事。'],
+      ['不用架好的镜头','相机放在桌上，镜头仍对着一束能找到自己的光。','不必构图完美才允许记录。']
+    ]
+  };
+  const notes = Object.freeze({
+    tarot: '牌意 · 象征叙事',
+    citadel: '城志 · 用建筑与边界写情绪',
+    weather: '天候 · 用光线与天气写情绪',
+    echo: '回声 · 用日常物件写情绪'
+  });
+  const prompts = Object.freeze({
+    tarot: '关于这张牌，你今天愿意先做哪一件小事？',
+    citadel: '今天愿意先留住什么、让哪一部分可以改变？',
+    weather: '在这个天气里，哪里可以让你先歇一下？',
+    echo: '要把哪一处具体的感受留在今天的记录里？'
+  });
+  const cards = Object.freeze(Object.entries(source).flatMap(([family, rows]) => rows.map(([title, image, meaning], i) => Object.freeze({
+    id: family + '-' + String(i + 1).padStart(2, '0'),
+    family, title, subhead: notes[family], reading: image + ' ' + meaning,
+    question: family === 'citadel' && i === 0 ? meaning : prompts[family],
+    image, meaning
+  }))));
+  const byFamily = Object.fromEntries(Object.keys(families).map(f => [f, cards.filter(card => card.family === f)]));
+  const clean = v => typeof v === 'string' ? v.normalize('NFKC').trim().toLowerCase().slice(0, 160) : '';
+  function hash(s) { let h = 0x811c9dc5; for(const ch of s) { h = Math.imul(h ^ ch.codePointAt(0), 0x01000193); } return h >>> 0; }
+  function select(options = {}) {
+    const {family='all', axisKey='', emotion='', medicine='', theme=''} = options || {};
+    const pool = Object.hasOwn(byFamily, family) ? byFamily[family] : cards;
+    const requested = clean(theme);
+    if(requested) {
+      const exact = pool.find(card => clean(card.title) === requested || card.id === requested);
+      if(exact) return exact;
+    }
+    const seed = [clean(axisKey), clean(emotion), clean(medicine)].map(s => s.length + ':' + s).join('|');
+    return pool[hash(seed) % pool.length];
+  }
+  const api = Object.freeze({families, cards, select});
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  if (root) root.MoodSymbolDeck = api;
+})(typeof globalThis === 'object' ? globalThis : this);
+
+const symbolFamilyNames=Object.freeze({tarot:'塔羅',citadel:'聖城',weather:'氣象',echo:'回聲'});
+const symbolGlyphs=Object.freeze({tarot:'✧',citadel:'▥',weather:'☁',echo:'◈'});
+const projectDeck=globalThis.MoodSymbolDeck;
+function refreshSymbolGallery(){
+ const selection=$('symbolDeckFamily').value;
+ const cards=projectDeck.cards.filter(c=>selection==='all'||c.family===selection);
+ const browse=$('symbolDeckBrowse'), old=browse.value;
+ const classic=selection==='classic';
+ const options=classic?Object.entries(tarotDeck).map(([id,c])=>({id,title:c[0]+' · '+c[2],family:'classic'})):cards;
+ browse.replaceChildren(...options.map(c=>{
+  const opt=node('option',c.family==='classic'?c.title:(symbolFamilyNames[c.family]??'')+' · '+c.title);opt.value=c.id;return opt;
+ }));
+ if(options.some(c=>c.id===old))browse.value=old;
+ $('symbolDeckCount').textContent=options.length+' 張'+(!classic&&selection!=='all'?' / '+projectDeck.cards.length:'');
+ showSymbolPreview();
+}
+function showSymbolPreview(){
+ const id=$('symbolDeckBrowse').value, cls=$('symbolDeckFamily').value==='classic';
+ const base=cls?tarotDeck[id]:null;
+ const c=base?{title:base[0]+' · '+base[2],subhead:base[3],reading:base[4],question:base[5]}:projectDeck.cards.find(r=>r.id===id);
+ $('symbolPreviewTitle').textContent=c?.title??'';
+ $('symbolPreviewSubhead').textContent=c?.subhead??'';
+ $('symbolPreviewReading').textContent=c?.reading??'';
+ $('symbolPreviewQuestion').textContent=c?.question??'';
+}
+function chooseSymbolCard(v,named,baseName,rec){
+ const family=$('symbolDeckFamily').value;
+ const medicine=rec.referenceKey||rec.ingredient||'';
+ const axisKey=v.map(x=>Math.floor(x/20)).join(':');
+ const special=(family==='all'||family==='citadel')&&named==='憤怒'&&normalizeName(medicine)==='aripiprazole';
+ return projectDeck.select({family,axisKey,emotion:named||baseName,medicine,theme:special?'不落的毁灭圣城':''});
 }
 const tarotDeck=Object.freeze({
  moon:['XVIII','☾','月亮','眼前有霧，未必每一道影子都需要立刻解釋。','下一幕也許不是找到答案，而是先辨認哪一句是你知道的，哪一句是你擔心的。','現在有哪一件事，不必今晚就弄清楚？'],
@@ -991,8 +1393,14 @@ function chooseTarot([a,r,c],named){
 function renderTarot(active,v,named,baseName,rec){
  const reading=$('tarotReading'), art=$('realMixThird');
  reading.hidden=!active;art.classList.toggle('revealed',active);
- const card=active?chooseTarot(v,named):null;
- const [number,glyph,name,meaning,scene,question]=card??['','','','','',''];
+ const classic=$('symbolDeckFamily').value==='classic';
+ const old=active&&classic?chooseTarot(v,named):null;
+ const newer=active&&!classic?chooseSymbolCard(v,named,baseName,rec):null;
+ const [number,glyph,name,meaning,scene,question]=old??(newer?[
+  symbolFamilyNames[newer.family]??'',symbolGlyphs[newer.family]??'✧',newer.title,
+  [newer.whyUnfallen,newer.whyDestruction].filter(Boolean).join(' ')||newer.meaning||newer.subhead,
+  newer.image||newer.reading,newer.question
+ ]:['','','','','','']);
  $('tarotGlyph').textContent=glyph;
  $('tarotCombination').textContent=active?baseName+' ＋ '+rec.name:'';
  $('tarotReadingTitle').textContent=active?number+' · '+name:'';
@@ -1019,7 +1427,7 @@ function renderRealVisual(){
   const v=+$(id).value;$(id+'Out').textContent=String(v);return Math.round(v*255/100);
  });
  const body=hitop?{name:'HiTOP 主題底色',rgb:rgbKnobs}:custom&&words?{name:words,rgb:swatchRgb(drugColor('visual-body:'+normalizeName(words),{}))}:bodyColorTiles[input];
- const base=body?body.rgb:spectrumRgb(state.v);
+ const base=body?body.rgb:emotionColorNow().rgb;
  const ink=rec?swatchRgb(drugColor(rec.referenceKey,fixedTileColor)):base;
  const depth=+$('realMixDepth').value, beat=+$('sceneBeat').value;
  const rgb=x=>'rgb('+x.map(v=>Math.round(v)).join(', ')+')';
@@ -1036,9 +1444,11 @@ function renderRealVisual(){
  const explicitEmotion=$('emotionCardName').value;
  const emotionalBase=!body||hitop, selectedBody=!!body&&!hitop&&input!=='neutral';
  const em=emotionRarity(state.v,nearest(state.v).name,explicitEmotion);
- const baseTier=emotionalBase?em.stars:1;
- $('spectrumRarity').textContent='★'.repeat(em.stars)+' · '+deckRarityNames[em.stars];
- showDeckRarity('deckMoodStars','deckMoodTier',baseTier,deckRarityNames[baseTier]);
+ const guess=emotionStarNow(), personalMood=!body&&!hitop, taste=guess.stars??em.stars;
+ const baseTier=emotionalBase?(personalMood?taste:em.stars):1;
+ const learnedRarity=guess.stars?'個人稀有度 · '+(guess.mode==='exact'?'本人指定':'近鄰擬合'):'';
+ $('spectrumRarity').textContent='★'.repeat(taste)+' · '+(learnedRarity||deckRarityNames[taste]);
+ showDeckRarity('deckMoodStars','deckMoodTier',baseTier,(personalMood&&learnedRarity)||deckRarityNames[baseTier]);
  const names=rec?.brandCount??0, dStar=names===0?0:names===1?3:names<=3?2:1;
  showDeckRarity('deckDrugStars','deckDrugTier',dStar,names?('目錄 '+names+' 個商品名'):'未分級',!!rec);
  const warning=rec?.info?.warning, wLabel=Object.hasOwn(reviewedTerms,rec?.key??'');
@@ -1052,10 +1462,19 @@ function renderRealVisual(){
  $('deckDrugWarning').textContent=warning?'原始標籤警示另列':wLabel?'部分反應已核對':'具有未知風險';
  const fusionActive=!!rec&&weight>0;
  const deck=fusionRarity(state.v,em.stars,explicitEmotion,selectedBody);
- showDeckRarity('deckFusionStars','deckFusionTier',deck.stars,deckRarityNames[deck.stars],fusionActive);
- $('deckFoilName').hidden=!fusionActive||!deck.foil;
+ const track=hitop?'hitop:'+rgbKnobs.join(','):custom&&words?'custom:'+normalizeName(words):input;
+ const report=updatePersonalImpact(fusionActive,rec,track,baseName);
+ showDeckRarity('deckFusionStars','deckFusionTier',deck.stars,deckRarityNames[deck.stars],fusionActive&&!report);
+ if(report){
+  const tier=$('deckFusionTier'), stars=$('deckFusionStars');
+  tier.hidden=false;tier.textContent='本人事後記錄 · '+impactDirections[report.direction];
+  stars.closest('.deck-card').dataset.tier='0';
+  stars.hidden=false;stars.textContent=report.strength?'★'.repeat(report.strength)+'☆'.repeat(5-report.strength):'0／5';
+  stars.setAttribute('aria-label','本人自述變化強度 '+report.strength+'／5，不是收藏星');
+ }
+ $('deckFoilName').hidden=!fusionActive||!!report||!deck.foil;
  $('deckFoilName').textContent=deck.foil?'✦ '+deck.foil:'';
- $('deckFoilName').closest('.deck-card').classList.toggle('foil',fusionActive&&!!deck.foil);
+ $('deckFoilName').closest('.deck-card').classList.toggle('foil',fusionActive&&!report&&!!deck.foil);
  const majorArcana=renderTarot(fusionActive,state.v,explicitEmotion,baseName,rec);
  $('deckFusionTitle').textContent=majorArcana||(rec?'調整色深後翻牌':'尚未翻牌');
  $('mixInkName').textContent=rec?'藥卡 · '+rec.name:'尚未選擇藥物卡';
@@ -1161,6 +1580,45 @@ $('indexedOnly').onclick=()=>{const el=$('indexedOnly');el.setAttribute('aria-pr
 
 $('indexedCount').textContent='已核對部分常見反應 51 張；官方標籤索引 1552／1578；中樞神經／精神科篩選 125 個成分條目（不按過量頻率排名）。';
 $('mechanismHelp').onclick=()=>$('help').click();
+$('personalColorEnabled').onchange=()=>{learned.enabled=$('personalColorEnabled').checked;storePersonalColor(learned.enabled?'已啟用個人配色。':'已回到原三軸配色。')};
+$('personalColorAdd').onclick=()=>{
+ const label=emotionSampleLabel(), key=personalColorFit.key(label,state.v), existed=learned.rows.some(r=>personalColorFit.key(r.label,r.v)===key);
+ if(!existed&&learned.rows.length>=personalColorFit.limit){$('personalColorNotice').textContent='已達 120 筆上限；先刪除一筆，再加入新樣本。';return}
+ learned.rows=personalColorFit.add(learned.rows,label,state.v,$('personalColorInput').value,Number($('personalColorStars').value));
+ storePersonalColor(existed?'已更新這個三軸位置的樣本。':'已記下這個顏色樣本。');
+};
+$('personalColorReset').onclick=()=>{
+ if(!confirm('清空本機個人配色樣本？不會清除日誌。'))return;
+ learned.rows=[];storePersonalColor('已清空個人配色樣本。');
+};
+document.addEventListener('journal:cleared',()=>{
+ learned={rows:[],enabled:true};
+ try{localStorage.removeItem(learnedKey);learnedStorage=true;$('personalColorNotice').textContent='已清除個人配色樣本。'}catch{learnedStorage=false;$('personalColorNotice').textContent='無法清除瀏覽器的舊樣本；本頁記憶已清空。'}
+ renderPersonalColorSamples();renderMood();refreshRealPuzzle();
+});
+renderPersonalColorSamples();
+$('fusionImpactDirection').onchange=()=>{$('fusionImpactStrength').disabled=$('fusionImpactDirection').value==='unchanged'};
+$('fusionImpactSave').onclick=()=>{
+ if(!currentImpact)return;
+ const direction=$('fusionImpactDirection').value, strength=direction==='unchanged'?0:Number($('fusionImpactStrength').value);
+ const row=validateImpact({key:currentImpact.key,direction,strength,time:Date.now()});
+ if(!row){$('fusionImpactStatus').textContent='先選變化方向和強度；無明顯變化不需評強度。';return}
+ if(!impactRows.has(row.key)&&impactRows.size>=impactLimit){$('fusionImpactStatus').textContent='已有 120 筆觀察，需刪除舊紀錄才可新增。';return}
+ applyPersonalImpact(row,'已保存本人觀察，可撤銷。');
+};
+$('fusionImpactDelete').onclick=()=>applyPersonalImpact(null,'已刪除這筆觀察，可撤銷。');
+$('fusionImpactUndo').onclick=()=>{
+ if(impactUndo?.key!==currentImpact?.key||!impactUndo)return;
+ applyPersonalImpact(impactUndo.previous,'已撤銷上一步。',true);
+};
+document.addEventListener('journal:cleared',()=>{
+ impactRows=new Map();currentImpact=null;impactUndo=null;
+ try{localStorage.removeItem(impactStoreKey)}catch{}
+ renderRealVisual();
+});
+$('symbolDeckFamily').onchange=()=>{refreshSymbolGallery();renderRealVisual()};
+$('symbolDeckBrowse').onchange=showSymbolPreview;
+refreshSymbolGallery();
 refreshRealPuzzle();renderMechanism();
 const journalFormat='mood-synth-journal', journalLimit=5000, backupLimit=5*1024*1024;
 function readJournalBackup(input){
@@ -1199,7 +1657,13 @@ function readJournalBackup(input){
     const source=str(raw.source,3000);
     let u;try{u=new URL(source)}catch{fail()}
     if(u.protocol!=='https:'||u.username||u.password)fail();
-    return {...clean,emoji:str(raw.emoji??'',40),detail:str(raw.detail,30000),source};
+    const record={...clean,emoji:str(raw.emoji??'',40),detail:str(raw.detail,30000),source};
+    if(raw.curve!=null){
+     const {key,t,timeUnit}=raw.curve;
+     if(typeof key!=='string'||!/^[0-9a-f]{16}$/.test(key)||!Number.isFinite(t)||t<0||t>1e12||!['h','min','d','τ'].includes(timeUnit))fail();
+     record.curve={key,t,timeUnit};
+    }
+    return record;
    }
    default: return fail();
   }
