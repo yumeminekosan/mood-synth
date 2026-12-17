@@ -1,4 +1,16 @@
-# 情緒合成器 v0.32.5 · mio (@yumeminekosan)
+# 情緒合成器 v0.32.8 · mio (@yumeminekosan)
+
+[打開情緒合成器](https://yumeminekosan.github.io/mood-synth/?v=0.32.8)
+
+**512 張融合牌。** 保留原有 128 張，加上 384 張原創象徵牌。融合頁可按牌名、編號或牌組查找；翻閱時可看縮圖和牌意，不改動正在融合的牌。八個拍位只改圖像與敘事，不是藥量或風險指標。
+
+**記錄和牌意分開。** 可從日記把已記錄用藥事件關聯到一張融合牌。實際已記錄量只讀顯示；參考製劑的反應與原始警示另列，不以拍位判斷過量風險。日記和牌面關聯只存瀏覽器；目前日誌匯出不含拍位書籤。請從同一瀏覽器開啟新版，舊日記仍用 v0.32.5 的儲存方式。
+
+**版式。** 依 [冰島 FÍT《Art Can Heal》](https://www.lhi.is/en/birna-og-arnar-unnu-til-tveggja-verdlauna-a-fit-verdlaunahatidinni/) 把表現性集中到封面，保留短而清楚的資料層；參考 [冰島設計獎 Hjaltalín ∞](https://www.honnunarmidstod.is/en/ha-frettir/icelandic-design-award-2021-celebrated-in-groska)，讓縮圖主圖對應牌組意象，不再以編號隨機配圖。英國 D&AD、美國 AIGA、瑞典 Svensk Bokkonst 的十二個公開案例用於小樣本構圖擬合；未複製案例圖像、未讀取個人資料，也未以冰島案例重新訓練模型。
+
+**回退版式。** [v0.32.5 版式](https://yumeminekosan.github.io/mood-synth/rollback-v0.32.5.html) 可繼續讀取同一份正式版日記，不會顯示 v0.32.8 的牌面書籤；更早的 [v0.32.2 版式回退](https://yumeminekosan.github.io/mood-synth/rollback-compatible.html) 一併保留。
+
+## v0.32.5 及之前
 
 [打開情緒合成器](https://yumeminekosan.github.io/mood-synth/?v=0.32.5)
 
